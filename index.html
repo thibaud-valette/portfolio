@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thibaud Valette | Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">Thibaud Valette</div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="pages/traitement.html">Le Traitement</a></li>
+                    <li><a href="pages/analyse.html">L'Analyse</a></li>
+                    <li><a href="pages/modelisation.html">La Modélisation</a></li>
+                    <li><a href="pages/valorisation.html">La Valorisation</a></li>
+                    <li class="nav-dropdown">
+                        <button class="nav-dropdown-trigger">
+                            Plus <span class="arrow">▼</span>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="pages/stage.html">Mon Stage</a>
+                            <a href="pages/projection.html">Projection BUT 3</a>
+                        </div>
+                    </li>
+                    <li><a href="#contact" class="btn-contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="container hero-flex">
+            <div class="hero-image">
+                <img src="images/photo-thibaud.jpg" alt="Thibaud Valette">
+            </div>
+            <div class="hero-text">
+                <p class="subtitle">BUT Science des Données &bull; IUT de Vannes</p>
+                <h1>Portfolio</h1>
+                <p class="description">Découvrez mes compétences et projets en science des données.<br>Transformer les données brutes en informations stratégiques.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-card">
+                    <h2>Qui je suis</h2>
+                    <p style="text-align:justify;">Actuellement en deuxième année de BUT Sciences des Données, je me spécialise dans l'exploitation et l'analyse statistique des données. Mon parcours est marqué par une expérience de 12 semaines à <span class="highlight">Statistique Canada</span> en tant que stagiaire en méthodologie d'enquête, où j'ai développé une rigueur d'analyse et une maîtrise des processus de collecte à grande échelle.</p>
+                    <p style="text-align:justify;">Mon objectif est de mettre ces compétences techniques au service de projets concrets pour transformer les données brutes en informations stratégiques.</p>
+                </div>
+                <div class="about-card">
+                    <h2>Ma formation</h2>
+                    <p style="text-align:justify;">Le BUT Sciences des Données est une formation intensive couvrant le cycle de vie complet de la donnée. J'y développe une double compétence en statistiques et en informatique décisionnelle.</p>
+                    <p style="text-align:justify;">Ce cursus me permet de maîtriser :</p>
+                    <ul class="skills-list">
+                        <li><span class="highlight">Programmation :</span> Python, R, SAS, VBA</li>
+                        <li><span class="highlight">Bases de données & ETL :</span> Oracle, Access, Talend</li>
+                        <li><span class="highlight">Outils & BI :</span> Power BI, QGIS, PowerPoint, Word</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-banner"><h2>Contact</h2></div>
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <a href="https://www.linkedin.com/in/thibaud-valette-7a4451330/" target="_blank" class="linkedin-link">
+                        <strong>LinkedIn</strong>
+                        <span>Voir mon profil</span>
+                    </a>
+                </div>
+                <div class="contact-item">
+                    <strong>Mail</strong>
+                    <span>vlt.thibaud@gmail.com</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2026 Thibaud Valette. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dropdown toggle on click for mobile
+        document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const parent = this.closest('.nav-dropdown');
+                parent.classList.toggle('open');
+            });
+        });
+                // Close on outside click
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-dropdown')) {
+                document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+            }
+        });
+    </script>
+</body>
+</html>

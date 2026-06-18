@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAE · Données temporelles | Thibaud Valette</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .sae-section {
+            padding: 60px 0 80px;
+        }
+
+        .sae-section h2 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--header-bg);
+            margin: 0 0 18px;
+            border-left: 4px solid var(--accent-green);
+            padding-left: 14px;
+        }
+
+        .sae-section h3 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--header-bg);
+            margin: 40px 0 14px;
+            padding-left: 10px;
+            border-left: 2px solid rgba(62,201,167,0.4);
+        }
+
+        .sae-section p {
+            color: var(--text-grey);
+            font-size: 0.98rem;
+            line-height: 1.75;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        /* Apprentissages critiques */
+        .ac-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 48px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .ac-list li {
+            background: var(--card-bg);
+            color: var(--text-light);
+            border-radius: 8px;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .ac-badge {
+            background: var(--accent-green);
+            color: var(--header-bg);
+            font-family: 'Sora', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* R code block */
+        .r-block {
+            background: #0D1117;
+            border-radius: 10px;
+            padding: 28px 32px;
+            margin: 0 0 32px;
+            overflow-x: auto;
+            border: 1px solid rgba(62,201,167,0.15);
+        }
+
+        .r-block pre {
+            margin: 0;
+            font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
+            font-size: 0.88rem;
+            line-height: 1.75;
+            color: #e6edf3;
+        }
+
+        .r-kw   { color: #ff7b72; font-weight: 700; }
+        .r-fn   { color: #d2a8ff; }
+        .r-str  { color: #a5d6ff; }
+        .r-num  { color: #79c0ff; }
+        .r-cmt  { color: #6e7681; font-style: italic; }
+        .r-var  { color: #ffa657; }
+        .r-tbl  { color: #3ec9a7; }
+        .r-out  { color: #8b949e; }
+
+        /* Figures */
+        .fig-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 0 0 32px;
+        }
+
+        .fig-grid.single {
+            grid-template-columns: 1fr;
+        }
+
+        .fig-card {
+            background: var(--hero-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .fig-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .fig-card figcaption {
+            padding: 12px 16px;
+            font-size: 0.82rem;
+            color: var(--text-grey);
+            font-style: italic;
+            text-align: center;
+            background: var(--hero-bg);
+        }
+
+        /* Stats RMSE */
+        .stats-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 0 0 32px;
+        }
+
+        .stat-box {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 18px 22px;
+            border-left: 3px solid var(--accent-green);
+        }
+
+        .stat-box .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-grey);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+            font-family: 'Sora', sans-serif;
+        }
+
+        .stat-box .stat-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            font-family: 'Sora', sans-serif;
+        }
+
+        .stat-box .stat-desc {
+            font-size: 0.82rem;
+            color: var(--text-grey);
+            margin-top: 4px;
+        }
+
+        /* Séparateur pays */
+        .country-divider {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            margin: 56px 0 40px;
+        }
+
+        @media (max-width: 768px) {
+            .ac-list   { grid-template-columns: 1fr; }
+            .fig-grid  { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo"><a href="../index.html">Thibaud Valette</a></div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="traitement.html">Le Traitement</a></li>
+                    <li><a href="analyse.html" class="active">L'Analyse</a></li>
+                    <li><a href="modelisation.html">La Modélisation</a></li>
+                    <li><a href="valorisation.html">La Valorisation</a></li>
+                    <li class="nav-dropdown">
+                        <button class="nav-dropdown-trigger">Plus <span class="arrow">▼</span></button>
+                        <div class="dropdown-menu">
+                            <a href="stage.html">Mon Stage</a>
+                            <a href="projection.html">Projection BUT 3</a>
+                        </div>
+                    </li>
+                    <li><a href="#contact" class="btn-contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section hero-inner">
+        <div class="container">
+            <h1>Description et prévision de<br>données temporelles</h1>
+            <p class="description">SAE · Compétences Analyse &amp; Valorisation · Tourisme européen · Langage R</p>
+        </div>
+    </section>
+
+    <section class="sae-section">
+        <div class="container">
+
+            <!-- Apprentissages critiques -->
+            <h2>Apprentissages critiques mobilisés</h2>
+            <ul class="ac-list">
+                <li>
+                    <span class="ac-badge">AC22.01</span>
+                    Prendre conscience de la différence entre modélisation statistique et analyse exploratoire
+                </li>
+                <li>
+                    <span class="ac-badge">AC22.02</span>
+                    Saisir la spécificité de l'analyse des données temporelles
+                </li>
+                <li>
+                    <span class="ac-badge">AC22.05</span>
+                    Apprécier les limites de validité et les conditions d'application d'une analyse
+                </li>
+            </ul>
+
+            <!-- Contexte -->
+            <h2>Contexte de la SAE</h2>
+            <p>
+                Cette SAE porte sur l'analyse et la prévision de <span class="highlight">séries chronologiques</span>
+                à partir de données de fréquentation touristique en Europe. Le jeu de données, issu d'Eurostat,
+                couvre la période de janvier 2011 à septembre 2025 (177 observations mensuelles) pour plusieurs pays
+                de l'Union européenne : France, Allemagne, Belgique, Portugal, Roumanie et Suède.
+            </p>
+            <p>
+                La variable étudiée est le nombre de nuitées touristiques mensuelles, exprimé en unités.
+                Deux pays ont été analysés en détail : la <span class="highlight">France</span> et
+                l'<span class="highlight">Allemagne</span>. Pour chaque pays, la démarche suit la même structure :
+                visualisation de la série, détection de la saisonnalité via l'autocorrélogramme et le tableau de
+                Buys-Ballot, ajustement par méthode paramétrique (tendance linéaire + coefficients saisonniers),
+                puis par lissage de Holt-Winters, comparaison des deux modèles via le RMSE, et prévisions jusqu'en 2030.
+            </p>
+
+            <!-- Contexte UE -->
+            <h2>Vue d'ensemble de la série UE</h2>
+            <p>
+                Avant d'analyser chaque pays individuellement, la série agrégée de l'Union européenne permet
+                de poser le cadre général. La zone bleue identifie la <span class="highlight">période d'étude retenue</span>
+                (2020 à septembre 2025), qui englobe notamment le choc du Covid-19 et la reprise qui a suivi.
+            </p>
+
+            <div class="fig-grid single">
+                <figure class="fig-card">
+                    <img src="../images/ts-ue.png" alt="Série temporelle agrégée UE avec zone d'étude">
+                    <figcaption>Fréquentation touristique de l'UE (2011-2025) · la zone bleue délimite la période d'étude</figcaption>
+                </figure>
+            </div>
+
+            <p>
+                La série présente une <span class="highlight">saisonnalité marquée</span> avec des pics estivaux
+                réguliers, interrompus par un effondrement brutal en 2020 lié aux fermetures sanitaires, suivi
+                d'une reprise progressive dès 2021 et d'un retour à des niveaux pré-crise à partir de 2022-2023.
+            </p>
+
+            <!-- ===================== FRANCE ===================== -->
+            <hr class="country-divider">
+            <h2>La France</h2>
+
+            <h3>Visualisation de la série et saisonnalité</h3>
+            <p>
+                La série française confirme visuellement les tendances observées au niveau européen. La fréquentation
+                oscille entre environ 1 million de nuitées (mois creux) et plus de 91 millions (mois estivaux pics),
+                avec une moyenne de 34,4 millions de nuitées, traduisant une forte variabilité saisonnière.
+            </p>
+
+            <div class="fig-grid">
+                <figure class="fig-card">
+                    <img src="../images/ts-france.png" alt="Série temporelle du tourisme en France 2011-2025">
+                    <figcaption>Fréquentation touristique en France (2011-2025)</figcaption>
+                </figure>
+                <figure class="fig-card">
+                    <img src="../images/acf-france.png" alt="Autocorrélogramme de la série française">
+                    <figcaption>Autocorrélogramme de la série (France) · pics significatifs aux lags multiples de 12</figcaption>
+                </figure>
+            </div>
+
+            <p>
+                L'autocorrélogramme révèle des <span class="highlight">pics très significatifs aux lags 1, 2, 3… (soit 12, 24, 36 mois)</span>,
+                l'axe des abscisses étant exprimé en années, confirmant une saisonnalité annuelle forte. Le tableau de Buys-Ballot ci-dessous permet de visualiser
+                cette structure mois par mois, en distinguant chaque année, et de vérifier la stabilité du schéma
+                saisonnier dans le temps.
+            </p>
+
+            <div class="fig-grid single">
+                <figure class="fig-card">
+                    <img src="../images/buys-ballot-france.png" alt="Tableau de Buys-Ballot France">
+                    <figcaption>Tableau de Buys-Ballot (France, avant 2024) · chaque courbe représente une année</figcaption>
+                </figure>
+            </div>
+
+            <h3>Méthode paramétrique</h3>
+            <p>
+                La méthode paramétrique décompose la série en une <span class="highlight">tendance linéaire</span>
+                estimée par moindres carrés, et des <span class="highlight">coefficients saisonniers</span> calculés
+                comme moyennes des résidus par mois. La tendance estimée est :
+            </p>
+
+            <div class="r-block">
+                <pre><span class="r-cmt">## Coefficients de la tendance linéaire (France) :</span>
+<span class="r-cmt">##   (Intercept)            t</span>
+<span class="r-cmt">##  3.356050e+07  2.112019e+01</span>
+
+<span class="r-cmt"># Modèle complet : tendance + saisonnalité</span>
+<span class="r-var">tourisme_f.ajust.ts</span> <span class="r-kw">&lt;-</span> <span class="r-fn">ts</span>(tourisme_f.sais_coef.ts <span class="r-kw">+</span> tourisme_f_tendance,
+                         start <span class="r-kw">=</span> <span class="r-fn">c</span>(<span class="r-num">2011</span>, <span class="r-num">1</span>), freq <span class="r-kw">=</span> <span class="r-num">12</span>)</pre>
+            </div>
+
+            <div class="fig-grid">
+                <figure class="fig-card">
+                    <img src="../images/modele-complet-france.png" alt="Modèle complet tendance + saisonnalité France">
+                    <figcaption>Modèle complet (tendance + saisonnalité) superposé à la série observée · France</figcaption>
+                </figure>
+                <figure class="fig-card">
+                    <img src="../images/prevision-param-france.png" alt="Prévision paramétrique France 2024-2025">
+                    <figcaption>Test du modèle paramétrique sur 2024-2025 · prévisions en orange, données réelles en gris</figcaption>
+                </figure>
+            </div>
+
+            <h3>Méthode de Holt-Winters</h3>
+            <p>
+                Le lissage exponentiel de <span class="highlight">Holt-Winters</span> est une méthode non paramétrique
+                qui adapte automatiquement ses paramètres (niveau, tendance, saisonnalité) à chaque nouvelle observation.
+                Elle ne suppose pas de forme analytique de la tendance, ce qui la rend plus flexible face aux évolutions
+                récentes de la série.
+            </p>
+
+            <div class="r-block">
+                <pre><span class="r-var">tourisme.Holt_f</span> <span class="r-kw">&lt;-</span> <span class="r-fn">HoltWinters</span>(x <span class="r-kw">=</span> tourisme_f.ts_av)
+<span class="r-var">tourisme.Holt.pred_f</span> <span class="r-kw">&lt;-</span> <span class="r-fn">predict</span>(tourisme.Holt_f, n.ahead <span class="r-kw">=</span> <span class="r-num">24</span>,
+                                   prediction.interval <span class="r-kw">=</span> <span class="r-num">FALSE</span>)</pre>
+            </div>
+
+            <div class="fig-grid single">
+                <figure class="fig-card">
+                    <img src="../images/holt-winters-france.png" alt="Lissage Holt-Winters France avec prévision 2024-2025">
+                    <figcaption>Lissage de Holt-Winters (France) · prévision 2024-2025 en rouge, données réelles en gris</figcaption>
+                </figure>
+            </div>
+
+            <h3>Comparaison des modèles et prévision 2030</h3>
+            <p>
+                La comparaison s'appuie sur le <span class="highlight">RMSE</span> (racine de l'erreur quadratique moyenne)
+                calculé sur la période de test 2024-2025, pour laquelle les données réelles sont disponibles.
+            </p>
+
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="stat-label">RMSE · Méthode paramétrique (France)</div>
+                    <div class="stat-value">5 989 442</div>
+                    <div class="stat-desc">Coefficients saisonniers + tendance linéaire</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">RMSE · Holt-Winters (France)</div>
+                    <div class="stat-value">3 435 607</div>
+                    <div class="stat-desc">Modèle retenu pour les prévisions</div>
+                </div>
+            </div>
+
+            <p>
+                Le modèle de Holt-Winters présente un RMSE nettement inférieur. Il est donc retenu pour projeter
+                la fréquentation touristique française jusqu'en 2030.
+            </p>
+
+            <div class="fig-grid single">
+                <figure class="fig-card">
+                    <img src="../images/prevision-2030-france.png" alt="Prévision du tourisme en France jusqu'en 2030">
+                    <figcaption>Prévision Holt-Winters du tourisme en France jusqu'en 2030 · série historique en gris, prévision en bleu foncé</figcaption>
+                </figure>
+            </div>
+
+            <!-- ===================== ALLEMAGNE ===================== -->
+            <hr class="country-divider">
+            <h2>L'Allemagne</h2>
+
+            <h3>Visualisation de la série et saisonnalité</h3>
+            <p>
+                La série allemande présente une structure similaire à celle de la France, avec une saisonnalité
+                estivale bien marquée. Le choc Covid est également visible, avec une reprise légèrement plus lente
+                due aux restrictions sanitaires plus étendues dans le temps en Allemagne.
+            </p>
+
+            <div class="fig-grid">
+                <figure class="fig-card">
+                    <img src="../images/ts-allemagne.png" alt="Série temporelle du tourisme en Allemagne 2011-2025">
+                    <figcaption>Fréquentation touristique en Allemagne (2011-2025)</figcaption>
+                </figure>
+                <figure class="fig-card">
+                    <img src="../images/acf-allemagne.png" alt="Autocorrélogramme de la série allemande">
+                    <figcaption>Autocorrélogramme de la série (Allemagne) · saisonnalité annuelle confirmée</figcaption>
+                </figure>
+            </div>
+
+            <p>
+                La tendance linéaire estimée pour l'Allemagne est :
+                <strong>F&#770;(t) = 29 481 371 + 16 143 × t</strong>, indiquant une croissance mensuelle
+                de l'ordre de 16 000 nuitées par mois sur la période historique.
+            </p>
+
+            <h3>Méthode paramétrique et Holt-Winters</h3>
+
+            <div class="fig-grid">
+                <figure class="fig-card">
+                    <img src="../images/modele-complet-allemagne.png" alt="Modèle complet tendance + saisonnalité Allemagne">
+                    <figcaption>Modèle complet (tendance + saisonnalité) superposé à la série observée · Allemagne</figcaption>
+                </figure>
+                <figure class="fig-card">
+                    <img src="../images/prevision-param-allemagne.png" alt="Prévision paramétrique Allemagne 2024-2025">
+                    <figcaption>Test du modèle paramétrique sur 2024-2025 · Allemagne</figcaption>
+                </figure>
+            </div>
+
+            <div class="fig-grid single">
+                <figure class="fig-card">
+                    <img src="../images/holt-winters-allemagne.png" alt="Lissage Holt-Winters Allemagne">
+                    <figcaption>Lissage de Holt-Winters (Allemagne) · prévision 2024-2025 en rouge</figcaption>
+                </figure>
+            </div>
+
+            <h3>Comparaison des modèles et prévision 2030</h3>
+
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="stat-label">RMSE · Méthode paramétrique (Allemagne)</div>
+                    <div class="stat-value">5 103 767</div>
+                    <div class="stat-desc">Coefficients saisonniers + tendance linéaire</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">RMSE · Holt-Winters (Allemagne)</div>
+                    <div class="stat-value">2 018 818</div>
+                    <div class="stat-desc">Modèle retenu pour les prévisions</div>
+                </div>
+            </div>
+
+            <p>
+                L'écart de performance est encore plus marqué pour l'Allemagne : le RMSE de Holt-Winters est
+                2,5 fois plus faible que celui de la méthode paramétrique. Le modèle de Holt-Winters est retenu
+                pour les prévisions jusqu'en 2030.
+            </p>
+
+            <div class="fig-grid single">
+                <figure class="fig-card">
+                    <img src="../images/prevision-2030-allemagne.png" alt="Prévision du tourisme en Allemagne jusqu'en 2030">
+                    <figcaption>Prévision Holt-Winters du tourisme en Allemagne jusqu'en 2030 · série historique en gris, prévision en rouge</figcaption>
+                </figure>
+            </div>
+
+            <!-- ===================== COMPARAISON ===================== -->
+            <hr class="country-divider">
+            <h2>Comparaison France / Allemagne</h2>
+
+            <p>
+                En superposant les séries observées et les prévisions Holt-Winters des deux pays, on constate que
+                la France présente une fréquentation touristique systématiquement plus élevée que l'Allemagne,
+                avec des pics estivaux beaucoup plus prononcés. Les prévisions suggèrent que cet écart se maintiendra
+                jusqu'en 2030, avec une croissance modérée pour les deux pays.
+            </p>
+
+            <div class="fig-grid single">
+                <figure class="fig-card">
+                    <img src="../images/comparaison-fr-de.png" alt="Comparaison fréquentation France et Allemagne avec prévisions 2030">
+                    <figcaption>Fréquentation touristique France vs Allemagne · séries observées et prévisions Holt-Winters jusqu'en 2030</figcaption>
+                </figure>
+            </div>
+
+            <h3>Contextualisation des ruptures liées au Covid-19</h3>
+            <p>
+                Pour interpréter les anomalies visibles dans les séries, une contextualisation des politiques sanitaires
+                a été réalisée. Les zones colorées indiquent les périodes de fermeture (rouge), de réouverture (vert)
+                et d'ouverture avec restrictions (orange) propres à chaque pays.
+            </p>
+
+            <div class="fig-grid">
+                <figure class="fig-card">
+                    <img src="../images/covid-france.png" alt="Contexte Covid France 2019-2023 avec zones de fermeture">
+                    <figcaption>Contexte sanitaire France (2019-2023) · périodes de fermeture et réouvertures</figcaption>
+                </figure>
+                <figure class="fig-card">
+                    <img src="../images/covid-allemagne.png" alt="Contexte Covid Allemagne 2019-2023 avec zones de fermeture">
+                    <figcaption>Contexte sanitaire Allemagne (2019-2023) · fermetures incluant la période de restrictions aux non-vaccinés (orange)</figcaption>
+                </figure>
+            </div>
+
+            <p>
+                On observe que l'Allemagne a maintenu des restrictions plus longues que la France, notamment
+                avec une fermeture aux non-vaccinés s'étendant jusqu'en mars 2022, ce qui explique en partie
+                la reprise plus tardive et moins abrupte visible sur sa série.
+            </p>
+
+            <!-- Conclusion -->
+            <h2>Conclusion</h2>
+            <p>
+                Cette SAE illustre la spécificité de l'analyse des séries temporelles par rapport à une analyse
+                classique : la dimension chronologique impose une décomposition préalable (tendance, saisonnalité,
+                résidu) avant toute modélisation. Entre les deux approches testées, le <span class="highlight">modèle de
+                Holt-Winters</span> s'est montré plus performant que la méthode paramétrique pour les deux pays,
+                avec des RMSE divisés par 1,7 pour la France et 2,5 pour l'Allemagne. La contextualisation des
+                ruptures liées au Covid a par ailleurs mis en évidence l'importance de ne pas dissocier l'analyse
+                statistique de son cadre événementiel.
+            </p>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-banner"><h2>Contact</h2></div>
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-item"><a href="https://www.linkedin.com/in/thibaud-valette-7a4451330/" target="_blank" class="linkedin-link"><strong>LinkedIn</strong><span>Voir mon profil</span></a></div>
+                <div class="contact-item"><strong>Mail</strong><span>vlt.thibaud@gmail.com</span></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container"><p>&copy; 2026 Thibaud Valette. Tous droits réservés.</p></div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.nav-dropdown').classList.toggle('open');
+            });
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-dropdown')) {
+                document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+            }
+        });
+    </script>
+</body>
+</html>

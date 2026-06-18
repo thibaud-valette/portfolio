@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Valorisation | Thibaud Valette</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo"><a href="../index.html">Thibaud Valette</a></div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="traitement.html">Le Traitement</a></li>
+                    <li><a href="analyse.html">L'Analyse</a></li>
+                    <li><a href="modelisation.html">La Modélisation</a></li>
+                    <li><a href="valorisation.html" class="active">La Valorisation</a></li>
+                    <li class="nav-dropdown">
+                        <button class="nav-dropdown-trigger">Plus <span class="arrow">▼</span></button>
+                        <div class="dropdown-menu">
+                            <a href="stage.html">Mon Stage</a>
+                            <a href="projection.html">Projection BUT 3</a>
+                        </div>
+                    </li>
+                    <li><a href="#contact" class="btn-contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section hero-inner">
+        <div class="container">
+            <h1>La Valorisation</h1>
+            <p class="description">Valoriser une production dans un contexte professionnel</p>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="container">
+            <div class="about-card full-width">
+                <h2>Présentation de la compétence</h2>
+                <p style="text-align:justify;">La valeur de la donnée réside dans la capacité à communiquer les résultats de manière percutante. Je m'attache à interpréter et contextualiser mes résultats en m'adaptant au <span class="highlight">niveau d'expertise des destinataires</span>, aussi bien en français qu'en anglais.</p>
+                <p style="text-align:justify;">Mon approche garantit une restitution adaptée aux réalités économiques et managériales, tout en veillant aux aspects <span class="highlight">éthiques et déontologiques</span>. Mon but est de transformer des analyses techniques en supports d'aide à la décision clairs, sourcés et pertinents.</p>
+            </div>
+
+            <div class="section-divider">
+                <hr>
+                <h3>Mes réalisations en valorisation</h3>
+                <p>Découvrez ci-dessous mes projets mettant en avant la communication et la dataviz.</p>
+            </div>
+
+            <div class="projects-list">
+                <a href="sae-valorisation.html" class="project-card">
+                    <div class="project-card-left" style="padding:0; overflow:hidden;">
+                        <img src="../images/acp-var-defenseurs.png" alt="Cercle des corrélations ACP" style="width:100%; height:100%; object-fit:cover; display:block;">
+                    </div>
+                    <div class="project-card-right">
+                        <span class="project-tag">SAE · Analyse multivariée · Équipe de 4</span>
+                        <h3>Reporting d'une analyse multivariée · Recrutement à Tottenham</h3>
+                        <p>ACP par poste &amp; clustering K-means · Détection des maillons faibles via cos² · Recherche de remplaçants en Premier League sous R</p>
+                        <span class="project-cta">Voir le projet →</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-banner"><h2>Contact</h2></div>
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-item"><a href="https://www.linkedin.com/in/thibaud-valette-7a4451330/" target="_blank" class="linkedin-link"><strong>LinkedIn</strong><span>Voir mon profil</span></a></div>
+                <div class="contact-item"><strong>Mail</strong><span>vlt.thibaud@gmail.com</span></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container"><p>&copy; 2026 Thibaud Valette. Tous droits réservés.</p></div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.nav-dropdown').classList.toggle('open');
+            });
+        });
+        // Close on outside click
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-dropdown')) {
+                document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+            }
+        });
+    </script>
+</body>
+</html>

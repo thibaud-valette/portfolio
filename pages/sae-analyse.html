@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAE · Régression sur données réelles | Thibaud Valette</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .sae-section {
+            padding: 60px 0 80px;
+        }
+
+        .sae-section h2 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--header-bg);
+            margin: 0 0 18px;
+            border-left: 4px solid var(--accent-green);
+            padding-left: 14px;
+        }
+
+        .sae-section p {
+            color: var(--text-grey);
+            font-size: 0.98rem;
+            line-height: 1.75;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        /* Apprentissages critiques */
+        .ac-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 48px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .ac-list li {
+            background: var(--card-bg);
+            color: var(--text-light);
+            border-radius: 8px;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .ac-badge {
+            background: var(--accent-green);
+            color: var(--header-bg);
+            font-family: 'Sora', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* R code block */
+        .r-block {
+            background: #0D1117;
+            border-radius: 10px;
+            padding: 28px 32px;
+            margin: 0 0 48px;
+            overflow-x: auto;
+            border: 1px solid rgba(62,201,167,0.15);
+        }
+
+        .r-block pre {
+            margin: 0;
+            font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
+            font-size: 0.92rem;
+            line-height: 1.75;
+            color: #e6edf3;
+        }
+
+        .r-kw   { color: #ff7b72; font-weight: 700; }
+        .r-fn   { color: #d2a8ff; }
+        .r-str  { color: #a5d6ff; }
+        .r-num  { color: #79c0ff; }
+        .r-cmt  { color: #6e7681; font-style: italic; }
+        .r-var  { color: #ffa657; }
+        .r-tbl  { color: #3ec9a7; }
+        .r-out  { color: #8b949e; }
+
+        /* Figures */
+        .fig-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 0 0 48px;
+        }
+
+        .fig-grid.single {
+            grid-template-columns: 1fr;
+        }
+
+        .fig-card {
+            background: var(--hero-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .fig-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .fig-card figcaption {
+            padding: 12px 16px;
+            font-size: 0.82rem;
+            color: var(--text-grey);
+            font-style: italic;
+            text-align: center;
+            background: var(--hero-bg);
+        }
+
+        /* Stats summary boxes */
+        .stats-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 0 0 32px;
+        }
+
+        .stat-box {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 18px 22px;
+            border-left: 3px solid var(--accent-green);
+        }
+
+        .stat-box .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-grey);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+            font-family: 'Sora', sans-serif;
+        }
+
+        .stat-box .stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            font-family: 'Sora', sans-serif;
+        }
+
+        .stat-box .stat-desc {
+            font-size: 0.82rem;
+            color: var(--text-grey);
+            margin-top: 4px;
+        }
+
+        .figure-note {
+            font-size: 0.85rem;
+            color: var(--text-grey);
+            text-align: center;
+            font-style: italic;
+            margin-top: -32px;
+            margin-bottom: 48px;
+        }
+
+        @media (max-width: 768px) {
+            .ac-list      { grid-template-columns: 1fr; }
+            .fig-grid     { grid-template-columns: 1fr; }
+            .stats-row    { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo"><a href="../index.html">Thibaud Valette</a></div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="traitement.html">Le Traitement</a></li>
+                    <li><a href="analyse.html" class="active">L'Analyse</a></li>
+                    <li><a href="modelisation.html">La Modélisation</a></li>
+                    <li><a href="valorisation.html">La Valorisation</a></li>
+                    <li class="nav-dropdown">
+                        <button class="nav-dropdown-trigger">Plus <span class="arrow">▼</span></button>
+                        <div class="dropdown-menu">
+                            <a href="stage.html">Mon Stage</a>
+                            <a href="projection.html">Projection BUT 3</a>
+                        </div>
+                    </li>
+                    <li><a href="#contact" class="btn-contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section hero-inner">
+        <div class="container">
+            <h1>Régression sur données réelles<br>Automobiles</h1>
+            <p class="description">SAE · Compétence Analyse · Travail en binôme · Langage R</p>
+        </div>
+    </section>
+
+    <section class="sae-section">
+        <div class="container">
+
+            <!-- Apprentissages critiques -->
+            <h2>Apprentissages critiques mobilisés</h2>
+            <ul class="ac-list">
+                <li>
+                    <span class="ac-badge">AC12.03</span>
+                    Comprendre l'intérêt des synthèses numériques et graphiques pour décrire une variable statistique
+                </li>
+                <li>
+                    <span class="ac-badge">AC12.04</span>
+                    Comprendre l'intérêt des synthèses numériques et graphiques pour mettre en évidence des liaisons entre variables
+                </li>
+            </ul>
+
+            <!-- Contexte -->
+            <h2>Contexte de la SAE</h2>
+            <p>
+                Cette SAE, réalisée en binôme avec Valentin Geslin, nous a placés en situation de production de graphiques
+                et d'indicateurs permettant de mesurer la <span class="highlight">liaison entre deux variables quantitatives</span>.
+                Le jeu de données exploité est le dataset <strong>auto-mpg</strong>, contenant des informations sur les performances
+                de 392 voitures des années 1970 et 1980.
+            </p>
+            <p>
+                Le dataset comporte 5 variables numériques : <code>displacement</code> (cylindrée en pouces cubes),
+                <code>mpg</code> (consommation en miles par gallon), <code>horsepower</code> (puissance en chevaux),
+                <code>weight</code> (poids en livres) et <code>acceleration</code> (temps 0·60 mph en secondes).
+                La <span class="highlight">variable à expliquer</span> retenue est <code>weight</code>, soit le poids du véhicule en livres.
+            </p>
+
+            <!-- Stats univariées -->
+            <h2>Analyses descriptives univariées</h2>
+            <p>
+                Dans un premier temps, nous avons réalisé des synthèses numériques pour chaque variable via la librairie
+                <code>skimr</code>, complétées de boîtes à moustaches pour visualiser la distribution et détecter d'éventuelles
+                valeurs atypiques. Les indicateurs clés de la variable à expliquer sont résumés ci-dessous.
+            </p>
+
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="stat-label">Moyenne (weight)</div>
+                    <div class="stat-value">2 977,6 livres</div>
+                    <div class="stat-desc">Médiane : 2 803,5 livres</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Écart-type (weight)</div>
+                    <div class="stat-value">849,4 livres</div>
+                    <div class="stat-desc">Variance : 721 480,36</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Minimum</div>
+                    <div class="stat-value">1 613 livres</div>
+                    <div class="stat-desc">Véhicule le plus léger</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Maximum</div>
+                    <div class="stat-value">5 140 livres</div>
+                    <div class="stat-desc">Véhicule le plus lourd</div>
+                </div>
+            </div>
+
+            <!-- Bivariées -->
+            <h2>Analyses descriptives bivariées</h2>
+            <p>
+                Afin d'identifier la variable explicative la plus pertinente pour prédire le poids du véhicule,
+                nous avons produit une <span class="highlight">matrice de corrélation bivariée</span> à l'aide de la fonction
+                <code>ggpairs()</code> de la librairie <code>GGally</code>. Elle affiche simultanément les nuages de points,
+                les densités et les coefficients de corrélation de Pearson pour chaque paire de variables.
+            </p>
+
+            <div class="fig-grid single">
+                <figure class="fig-card">
+                    <img src="../images/ggpairs.png" alt="Matrice ggpairs · corrélations bivariées entre toutes les variables">
+                    <figcaption>Matrice bivariée (ggpairs) : nuages de points, densités et coefficients de corrélation de Pearson</figcaption>
+                </figure>
+            </div>
+
+            <p>
+                Le coefficient de corrélation entre <code>weight</code> et <code>displacement</code> est de <strong>-0,832</strong>,
+                ce qui indique une <span class="highlight">liaison forte et négative</span> : plus la cylindrée est élevée,
+                plus le poids du véhicule tend à diminuer. D'autres variables présentent une corrélation plus élevée en valeur absolue
+                avec <code>weight</code> (notamment <code>mpg</code> à 0,898 et <code>horsepower</code> à 0,865), mais nous avons
+                retenu <code>displacement</code> pour deux raisons : la forme du nuage de points laisse entrevoir une relation
+                <span class="highlight">logarithmique</span> plutôt que strictement linéaire, ce qu'un coefficient de Pearson (mesure de liaison linéaire) ne capte pas pleinement, et comparer deux ajustements de natures différentes était
+                un objectif central de cette SAE dans le cadre du BUT.
+            </p>
+
+            <!-- Modèle linéaire -->
+            <h2>Premier ajustement : modèle linéaire</h2>
+            <p>
+                Nous ajustons un premier modèle de régression linéaire simple de <code>weight</code> sur <code>displacement</code>
+                à l'aide de la fonction <code>lm()</code>. Les estimateurs des moindres carrés ont également été recalculés
+                manuellement (via variance et covariance) pour vérification.
+            </p>
+
+            <div class="r-block">
+                <pre><span class="r-var">model</span> <span class="r-kw">&lt;-</span> <span class="r-fn">lm</span>(auto$<span class="r-tbl">weight</span> ~ auto$<span class="r-tbl">displacement</span>, data = auto)
+
+<span class="r-cmt">## Coefficients :</span>
+<span class="r-cmt">##   (Intercept)          displacement</span>
+<span class="r-cmt">##      5101.114               -90.571</span>
+
+<span class="r-cmt">## R²  = 0.6926</span>
+<span class="r-cmt">## p-value     &lt; 2.2e-16 ***</span></pre>
+            </div>
+
+            <p>
+                L'équation du modèle linéaire est donc :
+                <strong>weight&#770; = 5 101,11 − 90,57 × displacement</strong>.
+                Le R² de 0,6926 indique que la cylindrée explique environ 69 % de la variabilité du poids.
+                Le modèle est hautement significatif (p &lt; 2,2e-16).
+            </p>
+
+            <!-- Modèle logarithmique -->
+            <h2>Deuxième ajustement : modèle logarithmique</h2>
+            <p>
+                En observant la forme du nuage de points, une légère courbure suggère qu'une transformation logarithmique
+                de la variable explicative pourrait améliorer l'ajustement. Nous testons donc un modèle de la forme
+                <strong>weight = a + b × log(displacement)</strong>.
+            </p>
+
+            <div class="r-block">
+                <pre><span class="r-var">model2</span> <span class="r-kw">&lt;-</span> <span class="r-fn">lm</span>(auto$<span class="r-tbl">weight</span> ~ <span class="r-fn">log</span>(auto$<span class="r-tbl">displacement</span>), data = auto)
+
+<span class="r-cmt">## Coefficients :</span>
+<span class="r-cmt">##   (Intercept)    log(displacement)</span>
+<span class="r-cmt">##      9754.70             -2187.36</span>
+
+<span class="r-cmt">## R²  = 0.7668</span>
+<span class="r-cmt">## p-value     &lt; 2.2e-16 ***</span></pre>
+            </div>
+
+            <p>
+                L'équation du modèle logarithmique est :
+                <strong>weight&#770; = 9 754,70 − 2 187,36 × log(displacement)</strong>.
+                Le R² passe à <span class="highlight">0,7668</span>, soit une amélioration notable par rapport au modèle linéaire (0,6926).
+            </p>
+
+            <!-- Comparaison -->
+            <h2>Comparaison des deux ajustements</h2>
+            <p>
+                Nous superposons les deux courbes sur le nuage de points afin de comparer visuellement leur adéquation aux données :
+                la droite rouge correspond au modèle linéaire, la courbe violette au modèle logarithmique.
+            </p>
+
+            <div class="fig-grid single">
+                <figure class="fig-card">
+                    <img src="../images/modeles-compares.png" alt="Nuage de points avec droite linéaire (rouge) et courbe logarithmique (violette)">
+                    <figcaption>Poids des véhicules en fonction de leur cylindrée : droite linéaire (rouge) et courbe logarithmique (violette)</figcaption>
+                </figure>
+            </div>
+
+            <p>
+                La courbe logarithmique suit mieux la forme du nuage, notamment aux extrémités du spectre des cylindrées.
+                Le R² confirme cette observation : <strong>0,77 contre 0,69</strong> pour le modèle linéaire.
+                Le modèle logarithmique est donc retenu comme ajustement le plus pertinent.
+            </p>
+
+            <!-- Résidus -->
+            <h2>Résidus et qualité d'ajustement</h2>
+            <p>
+                Afin d'évaluer la qualité de chaque ajustement, nous analysons la distribution des résidus
+                (<code>model$residuals</code>) à travers un nuage de résidus avec les bornes
+                ±2σ (en orange), au-delà desquelles les observations sont considérées comme atypiques.
+            </p>
+
+            <div class="fig-grid">
+                <figure class="fig-card">
+                    <img src="../images/residus-nuage-modele1.png" alt="Nuage des résidus avec bornes ±2σ · Modèle linéaire">
+                    <figcaption>Nuage des résidus avec bornes ±2σ, modèle linéaire</figcaption>
+                </figure>
+                <figure class="fig-card">
+                    <img src="../images/residus-nuage-modele2.png" alt="Nuage des résidus avec bornes ±2σ · Modèle logarithmique">
+                    <figcaption>Nuage des résidus avec bornes ±2σ, modèle logarithmique</figcaption>
+                </figure>
+            </div>
+
+            <p>
+                Les deux modèles produisent des résidus globalement centrés autour de zéro. La répartition reste
+                comparable entre les deux, avec un nombre d'observations dépassant les bornes ±2σ similaire de part
+                et d'autre. Couplée au gain de R² (0,77 contre 0,69), cette analyse conforte le choix du modèle
+                logarithmique comme ajustement le plus pertinent.
+            </p>
+
+            <!-- Conclusion -->
+            <h2>Conclusion</h2>
+            <p>
+                Entre les deux modèles testés, nous retenons l'ajustement <span class="highlight">logarithmique</span>.
+                Son R² de 0,77 est supérieur à celui du modèle linéaire (0,69), sa courbe colle mieux au nuage de points
+                et ses résidus sont davantage centrés, attestant d'une meilleure qualité d'ajustement.
+                Ce projet nous a permis de mettre en pratique une démarche complète d'analyse bivariée : exploration,
+                choix et comparaison d'ajustements, puis validation par les résidus.
+            </p>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-banner"><h2>Contact</h2></div>
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-item"><a href="https://www.linkedin.com/in/thibaud-valette-7a4451330/" target="_blank" class="linkedin-link"><strong>LinkedIn</strong><span>Voir mon profil</span></a></div>
+                <div class="contact-item"><strong>Mail</strong><span>vlt.thibaud@gmail.com</span></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container"><p>&copy; 2026 Thibaud Valette. Tous droits réservés.</p></div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.nav-dropdown').classList.toggle('open');
+            });
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-dropdown')) {
+                document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+            }
+        });
+    </script>
+</body>
+</html>

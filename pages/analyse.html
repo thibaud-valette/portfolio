@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Analyse | Thibaud Valette</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .r-preview {
+            background: #0D1117;
+            padding: 24px 20px;
+            height: 100%;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .r-preview pre {
+            margin: 0;
+            font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
+            font-size: 0.82rem;
+            line-height: 1.7;
+            color: #e6edf3;
+            white-space: pre-wrap;
+        }
+
+        .r-kw   { color: #ff7b72; font-weight: 700; }
+        .r-fn   { color: #d2a8ff; }
+        .r-str  { color: #a5d6ff; }
+        .r-num  { color: #79c0ff; }
+        .r-cmt  { color: #6e7681; font-style: italic; }
+        .r-var  { color: #ffa657; }
+        .r-tbl  { color: #3ec9a7; }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo"><a href="../index.html">Thibaud Valette</a></div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="traitement.html">Le Traitement</a></li>
+                    <li><a href="analyse.html" class="active">L'Analyse</a></li>
+                    <li><a href="modelisation.html">La Modélisation</a></li>
+                    <li><a href="valorisation.html">La Valorisation</a></li>
+                    <li class="nav-dropdown">
+                        <button class="nav-dropdown-trigger">Plus <span class="arrow">▼</span></button>
+                        <div class="dropdown-menu">
+                            <a href="stage.html">Mon Stage</a>
+                            <a href="projection.html">Projection BUT 3</a>
+                        </div>
+                    </li>
+                    <li><a href="#contact" class="btn-contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section hero-inner">
+        <div class="container">
+            <h1>L'Analyse</h1>
+            <p class="description">Analyser statistiquement des données</p>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="container">
+            <div class="about-card full-width">
+                <h2>Présentation de la compétence</h2>
+                <p style="text-align:justify;">L'analyse statistique permet de transformer l'information brute en connaissance actionnable. Ma démarche intègre systématiquement le <span class="highlight">contexte de l'étude</span> (économique, clinique ou socio-démographique) pour mettre en évidence les grandes tendances et les informations principales.</p>
+                <p style="text-align:justify;">Je maîtrise la mise en œuvre de techniques adaptées aux <span class="highlight">données complexes</span> (données massives ou mal structurées) tout en tenant compte du contexte inférentiel et de la variabilité d'échantillonnage. Mon objectif est de fournir une vision claire et rigoureuse répondant précisément aux attentes décisionnelles.</p>
+            </div>
+
+            <div class="section-divider">
+                <hr>
+                <h3>Mes réalisations en analyse</h3>
+                <p>Découvrez ci-dessous les projets illustrant mes capacités d'analyse statistique.</p>
+            </div>
+
+            <div class="projects-list">
+                <a href="sae-analyse.html" class="project-card">
+                    <div class="project-card-left">
+                        <div class="r-preview">
+                            <pre><span class="r-cmt"># Modèle linéaire</span>
+<span class="r-var">model</span> <span class="r-kw">&lt;-</span> <span class="r-fn">lm</span>(<span class="r-tbl">weight</span> ~ <span class="r-tbl">displacement</span>,
+            data = auto)
+<span class="r-cmt"># R² = 0.69</span>
+
+<span class="r-cmt"># Modèle logarithmique</span>
+<span class="r-var">model2</span> <span class="r-kw">&lt;-</span> <span class="r-fn">lm</span>(<span class="r-tbl">weight</span> ~ <span class="r-fn">log</span>(<span class="r-tbl">displacement</span>),
+             data = auto)
+<span class="r-cmt"># R² ajusté = 0.77 ✓</span></pre>
+                        </div>
+                    </div>
+                    <div class="project-card-right">
+                        <span class="project-tag">SAE · Régression statistique · Binôme</span>
+                        <h3>Régression sur données réelles · Automobiles</h3>
+                        <p>Analyses descriptives univariées &amp; bivariées · Ajustement linéaire vs logarithmique · Analyse des résidus sous R</p>
+                        <span class="project-cta">Voir le projet →</span>
+                    </div>
+                </a>
+
+                <a href="sae-temporel.html" class="project-card">
+                    <div class="project-card-left" style="padding:0; overflow:hidden;">
+                        <img src="../images/comparaison-fr-de.png" alt="Prévision tourisme France et Allemagne jusqu'en 2030" style="width:100%; height:100%; object-fit:cover; display:block;">
+                    </div>
+                    <div class="project-card-right">
+                        <span class="project-tag">SAE · Séries temporelles</span>
+                        <h3>Description et prévision de données temporelles</h3>
+                        <p>Tourisme européen 2011-2025 · Méthode paramétrique vs Holt-Winters · Prévisions jusqu'en 2030 sous R</p>
+                        <span class="project-cta">Voir le projet →</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-banner"><h2>Contact</h2></div>
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-item"><a href="https://www.linkedin.com/in/thibaud-valette-7a4451330/" target="_blank" class="linkedin-link"><strong>LinkedIn</strong><span>Voir mon profil</span></a></div>
+                <div class="contact-item"><strong>Mail</strong><span>vlt.thibaud@gmail.com</span></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container"><p>&copy; 2026 Thibaud Valette. Tous droits réservés.</p></div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.nav-dropdown').classList.toggle('open');
+            });
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-dropdown')) {
+                document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+            }
+        });
+    </script>
+</body>
+</html>

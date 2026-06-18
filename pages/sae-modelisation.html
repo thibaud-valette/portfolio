@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAE · Valeur marchande des footballeurs | Thibaud Valette</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .sae-section {
+            padding: 60px 0 80px;
+        }
+
+        .sae-section h2 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--header-bg);
+            margin: 0 0 18px;
+            border-left: 4px solid var(--accent-green);
+            padding-left: 14px;
+        }
+
+        .sae-section h3 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--header-bg);
+            margin: 40px 0 14px;
+            padding-left: 10px;
+            border-left: 2px solid rgba(62,201,167,0.4);
+        }
+
+        .sae-section p {
+            color: var(--text-grey);
+            font-size: 0.98rem;
+            line-height: 1.75;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        /* Apprentissages critiques */
+        .ac-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 48px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .ac-list li {
+            background: var(--card-bg);
+            color: var(--text-light);
+            border-radius: 8px;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .ac-badge {
+            background: var(--accent-green);
+            color: var(--header-bg);
+            font-family: 'Sora', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* R code block */
+        .r-block {
+            background: #0D1117;
+            border-radius: 10px;
+            padding: 28px 32px;
+            margin: 0 0 32px;
+            overflow-x: auto;
+            border: 1px solid rgba(62,201,167,0.15);
+        }
+
+        .r-block pre {
+            margin: 0;
+            font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
+            font-size: 0.88rem;
+            line-height: 1.75;
+            color: #e6edf3;
+        }
+
+        .r-kw   { color: #ff7b72; font-weight: 700; }
+        .r-fn   { color: #d2a8ff; }
+        .r-str  { color: #a5d6ff; }
+        .r-num  { color: #79c0ff; }
+        .r-cmt  { color: #6e7681; font-style: italic; }
+        .r-var  { color: #ffa657; }
+        .r-tbl  { color: #3ec9a7; }
+        .r-out  { color: #8b949e; }
+
+        /* Figures */
+        .fig-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 0 0 32px;
+        }
+
+        .fig-grid.single {
+            grid-template-columns: 1fr;
+        }
+
+        .fig-card {
+            background: var(--hero-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .fig-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .fig-card figcaption {
+            padding: 12px 16px;
+            font-size: 0.82rem;
+            color: var(--text-grey);
+            font-style: italic;
+            text-align: center;
+            background: var(--hero-bg);
+        }
+
+        /* Stats boxes */
+        .stats-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 0 0 32px;
+        }
+
+        .stats-row.four {
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+        }
+
+        .stat-box {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 18px 22px;
+            border-left: 3px solid var(--accent-green);
+        }
+
+        .stat-box .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-grey);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+            font-family: 'Sora', sans-serif;
+        }
+
+        .stat-box .stat-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            font-family: 'Sora', sans-serif;
+        }
+
+        .stat-box .stat-desc {
+            font-size: 0.82rem;
+            color: var(--text-grey);
+            margin-top: 4px;
+        }
+
+        /* Tableau stats */
+        .data-table-wrapper {
+            overflow-x: auto;
+            margin: 0 0 32px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 11px 16px;
+            text-align: right;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            color: var(--text-grey);
+        }
+
+        .data-table th {
+            background: rgba(62,201,167,0.12);
+            color: var(--text-light);
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 0.82rem;
+        }
+
+        .data-table th:first-child,
+        .data-table td:first-child {
+            text-align: left;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Séparateur de sous-partie */
+        .sub-divider {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            margin: 56px 0 40px;
+        }
+
+        @media (max-width: 768px) {
+            .ac-list      { grid-template-columns: 1fr; }
+            .fig-grid     { grid-template-columns: 1fr; }
+            .stats-row,
+            .stats-row.four { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo"><a href="../index.html">Thibaud Valette</a></div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="traitement.html">Le Traitement</a></li>
+                    <li><a href="analyse.html">L'Analyse</a></li>
+                    <li><a href="modelisation.html" class="active">La Modélisation</a></li>
+                    <li><a href="valorisation.html">La Valorisation</a></li>
+                    <li class="nav-dropdown">
+                        <button class="nav-dropdown-trigger">Plus <span class="arrow">▼</span></button>
+                        <div class="dropdown-menu">
+                            <a href="stage.html">Mon Stage</a>
+                            <a href="projection.html">Projection BUT 3</a>
+                        </div>
+                    </li>
+                    <li><a href="#contact" class="btn-contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section hero-inner">
+        <div class="container">
+            <h1>Valeur marchande des footballeurs<br>par régression linéaire</h1>
+            <p class="description">SAE · Compétence Modélisation · Travail en équipe de 4 · Langage R</p>
+        </div>
+    </section>
+
+    <section class="sae-section">
+        <div class="container">
+
+            <!-- Apprentissages critiques -->
+            <h2>Apprentissages critiques mobilisés</h2>
+            <ul class="ac-list">
+                <li>
+                    <span class="ac-badge">AC24.03</span>
+                    Comprendre l'impact du type de données sur le choix de la modélisation à mettre en œuvre
+                </li>
+                <li>
+                    <span class="ac-badge">AC24.04</span>
+                    Apprécier les limites de validité et les conditions d'application d'un modèle
+                </li>
+                <li>
+                    <span class="ac-badge">AC24.05</span>
+                    Réaliser l'importance de la mise en œuvre d'une procédure de test statistique pour valider ou non une hypothèse
+                </li>
+            </ul>
+
+            <!-- Contexte -->
+            <h2>Contexte de la SAE</h2>
+            <p>
+                Cette SAE consiste à expliquer une variable quantitative à partir de plusieurs facteurs, à l'aide d'outils
+                de modélisation linéaire. Le sujet retenu porte sur la <span class="highlight">valeur marchande des footballeurs</span>
+                lors de la saison 2024-2025. L'objectif est de décrire et d'explorer les relations linéaires entre la valeur
+                d'un joueur et ses caractéristiques (performance, poste, championnat, données financières), en insistant sur
+                la compréhension des modèles et l'évaluation de leur qualité.
+            </p>
+            <p>
+                Le jeu de données regroupe <span class="highlight">2 204 joueurs</span> évoluant dans les cinq grands championnats
+                européens (Premier League, La Liga, Bundesliga, Serie A et Ligue 1), décrits par 57 variables : informations
+                personnelles (âge, nationalité, pied préféré), statistiques de performance (buts, passes, tacles) et données
+                financières (valeur marchande, salaire, clause libératoire). La variable cible est <code>value</code>, la valeur
+                marchande estimée de chaque joueur en euros.
+            </p>
+
+            <!-- ===================== UNIVARIÉ ===================== -->
+            <hr class="sub-divider">
+            <h2>Analyse univariée de la variable cible</h2>
+
+            <h3>Distribution globale</h3>
+            <p>
+                La boîte à moustaches et l'histogramme de la valeur marchande (en échelle logarithmique) révèlent une distribution
+                fortement <span class="highlight">asymétrique de type log-normale</span> : la majorité des joueurs se concentrent
+                entre 2 et 14 millions d'euros, tandis que quelques rares profils (superstars) dépassent les 100 millions.
+                Une fois l'axe passé en échelle log, la distribution prend une forme de cloche relativement symétrique.
+            </p>
+
+            <div class="fig-grid">
+                <figure class="fig-card">
+                    <img src="../images/boxplot-valeur-globale.png" alt="Boîte à moustaches de la valeur marchande (échelle log)">
+                    <figcaption>Boîte à moustaches de la valeur marchande (échelle logarithmique)</figcaption>
+                </figure>
+                <figure class="fig-card">
+                    <img src="../images/distribution-valeur.png" alt="Histogramme de la distribution de la valeur marchande">
+                    <figcaption>Distribution de la valeur marchande (moyenne en rouge, quartiles en pointillés)</figcaption>
+                </figure>
+            </div>
+
+            <div class="stats-row four">
+                <div class="stat-box">
+                    <div class="stat-label">Effectif</div>
+                    <div class="stat-value">2 204</div>
+                    <div class="stat-desc">joueurs</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Médiane</div>
+                    <div class="stat-value">5,5 M€</div>
+                    <div class="stat-desc">Moyenne : 11,5 M€</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Écart-type</div>
+                    <div class="stat-value">16,4 M€</div>
+                    <div class="stat-desc">Forte dispersion</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Étendue</div>
+                    <div class="stat-value">80 k€ → 174,5 M€</div>
+                    <div class="stat-desc">Min → Max</div>
+                </div>
+            </div>
+
+            <p>
+                L'écart entre la moyenne (11,5 M€) et la médiane (5,5 M€), soit plus du double, illustre le fort effet
+                des valeurs extrêmes : les joueurs les plus valorisés tirent la moyenne vers le haut. C'est ce qui justifie
+                le recours systématique à l'échelle logarithmique dans la suite de l'analyse.
+            </p>
+
+            <!-- ===================== ANOVA POSTE ===================== -->
+            <h3>La valeur marchande par poste (ANOVA)</h3>
+            <p>
+                Pour tester si le poste occupé influence la valeur marchande, nous comparons les distributions par poste
+                via une boîte à moustaches, puis nous validons statistiquement l'effet à l'aide d'une
+                <span class="highlight">analyse de la variance (ANOVA)</span>, adaptée au croisement d'une variable
+                quantitative (la valeur) avec une variable qualitative (le poste).
+            </p>
+
+            <div class="fig-grid">
+                <figure class="fig-card">
+                    <img src="../images/boxplot-par-poste.png" alt="Boxplot de la valeur marchande par poste">
+                    <figcaption>Valeur marchande par poste (échelle logarithmique)</figcaption>
+                </figure>
+                <figure class="fig-card">
+                    <img src="../images/densite-par-poste.png" alt="Courbes de densité par poste">
+                    <figcaption>Densité de la valeur marchande par poste</figcaption>
+                </figure>
+            </div>
+
+            <p>
+                On observe une hiérarchie : les attaquants (médiane 6 M€, moyenne 13,4 M€) et les milieux (6 M€ / 12,4 M€)
+                devancent les gardiens (5,5 M€ / 11,3 M€) et les défenseurs (4,6 M€ / 10,1 M€), ce qui est cohérent avec la
+                prime de marché accordée aux profils offensifs.
+            </p>
+
+            <div class="r-block">
+                <pre><span class="r-var">modele_anova</span> <span class="r-kw">&lt;-</span> <span class="r-fn">aov</span>(value ~ Poste, data <span class="r-kw">=</span> df)
+<span class="r-fn">summary</span>(modele_anova)
+<span class="r-out">##               Df    Sum Sq   Mean Sq F value  Pr(&gt;F)</span>
+<span class="r-out">## Poste          3 3.424e+15 1.141e+15    4.25 0.00529 **</span>
+<span class="r-out">## Residuals   2200 5.909e+17 2.686e+14</span></pre>
+            </div>
+
+            <p>
+                La p-value de l'ANOVA est de <span class="highlight">0,00529</span>, inférieure au seuil de 1 % : le poste a
+                donc un effet <span class="highlight">significatif</span> sur la valeur marchande. L'effet existe, mais reste
+                modéré (F = 4,25), ce qui suggère que le poste seul n'explique qu'une faible part de la variabilité des valeurs.
+            </p>
+
+            <!-- ===================== ANOVA CHAMPIONNAT ===================== -->
+            <h3>La valeur marchande par championnat (ANOVA)</h3>
+            <p>
+                Nous appliquons la même démarche au championnat dans lequel évolue le joueur. Le boxplot fait nettement
+                ressortir la <span class="highlight">Premier League</span>, dont la médiane (11,5 M€) et la moyenne (17,1 M€)
+                dépassent largement celles des autres ligues avec plus du double de la Ligue 1 (7,4 M€ en moyenne).
+            </p>
+
+            <div class="fig-grid">
+                <figure class="fig-card">
+                    <img src="../images/boxplot-par-championnat.png" alt="Boxplot de la valeur marchande par championnat">
+                    <figcaption>Valeur marchande par championnat (échelle logarithmique)</figcaption>
+                </figure>
+                <figure class="fig-card">
+                    <img src="../images/densite-par-championnat.png" alt="Courbes de densité par championnat">
+                    <figcaption>Densité de la valeur marchande par championnat</figcaption>
+                </figure>
+            </div>
+
+            <div class="r-block">
+                <pre><span class="r-var">modele_anova_ligue</span> <span class="r-kw">&lt;-</span> <span class="r-fn">aov</span>(value ~ Championnat, data <span class="r-kw">=</span> df)
+<span class="r-fn">summary</span>(modele_anova_ligue)
+<span class="r-out">##               Df    Sum Sq   Mean Sq F value Pr(&gt;F)</span>
+<span class="r-out">## Championnat    4 2.373e+16 5.932e+15   22.86 &lt;2e-16 ***</span>
+<span class="r-out">## Residuals   2199 5.706e+17 2.595e+14</span></pre>
+            </div>
+
+            <p>
+                Ici la p-value est extrêmement faible (&lt; 2,2e-16) avec un F de 22,86, bien plus élevé que pour le poste :
+                le championnat explique une part significative et nettement plus marquée de la valeur marchande. La courbe
+                de densité de la Premier League, décalée vers la droite, confirme la prime de valorisation des joueurs évoluant
+                en Angleterre, probablement liée aux droits TV élevés et à l'attractivité mondiale du championnat.
+            </p>
+
+            <!-- ===================== CORRÉLATIONS ===================== -->
+            <hr class="sub-divider">
+            <h2>Identification des variables clés</h2>
+            <p>
+                Avant de modéliser, nous identifions les variables numériques les plus corrélées à la valeur marchande,
+                via la matrice de corrélation et un graphique en paires affichant les coefficients de Pearson et les nuages
+                de points pour les 10 variables les plus liées à <code>value</code>.
+            </p>
+
+            <div class="fig-grid single">
+                <figure class="fig-card">
+                    <img src="../images/matrice-correlations.png" alt="Matrice de corrélation des 10 variables clés">
+                    <figcaption>Analyse des 10 variables les plus corrélées à la valeur marchande</figcaption>
+                </figure>
+            </div>
+
+            <div class="data-table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Variable</th><th>Corrélation</th><th>Description</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>release_clause</td><td>0,99</td><td>Clause libératoire (dérivée de la valeur)</td></tr>
+                        <tr><td>wage</td><td>0,77</td><td>Salaire hebdomadaire</td></tr>
+                        <tr><td>GCA</td><td>0,49</td><td>Actions menant à un but</td></tr>
+                        <tr><td>SCA</td><td>0,48</td><td>Actions menant à un tir</td></tr>
+                        <tr><td>xAG</td><td>0,46</td><td>Passes décisives attendues</td></tr>
+                        <tr><td>PPA</td><td>0,44</td><td>Passes vers la surface adverse</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                Les deux variables financières (<code>release_clause</code> et <code>wage</code>) sont logiquement les plus
+                corrélées, la clause libératoire étant quasi-parfaitement liée à la valeur puisqu'elle en dérive directement.
+                Viennent ensuite les variables <span class="highlight">offensives</span> (GCA, SCA, xAG, PPA), qui constituent
+                les prédicteurs de performance les plus pertinents.
+            </p>
+
+            <!-- ===================== BIVARIÉE ===================== -->
+            <hr class="sub-divider">
+            <h2>Analyse bivariée et choix de transformation</h2>
+            <p>
+                Pour chacune des variables retenues, nous comparons deux représentations (échelle linéaire brute vs échelle
+                transformée) afin de choisir celle qui linéarise le mieux la relation, avant d'ajuster une droite des moindres
+                carrés et d'analyser les résidus. Nous illustrons ici la démarche sur le <span class="highlight">salaire</span>,
+                la variable de performance financière la plus corrélée.
+            </p>
+
+            <h3>Ajustement de la droite des moindres carrés</h3>
+            <p>
+                En échelle linéaire, les très hauts salaires écrasent le nuage de points. La <span class="highlight">double échelle
+                logarithmique</span> rend la relation quasi-linéaire et lisible sur toute la gamme des salaires. La droite des
+                moindres carrés est ensuite ajustée sur cette représentation.
+            </p>
+
+            <div class="fig-grid single">
+                <figure class="fig-card">
+                    <img src="../images/biv-wage-droite.png" alt="Valeur marchande ~ salaire en double log avec droite de régression">
+                    <figcaption>Valeur marchande ~ salaire (double log) avec droite des moindres carrés en rouge</figcaption>
+                </figure>
+            </div>
+
+            <div class="r-block">
+                <pre><span class="r-var">lm_wage</span> <span class="r-kw">&lt;-</span> <span class="r-fn">lm</span>(<span class="r-fn">log</span>(value) ~ <span class="r-fn">log</span>(wage), data <span class="r-kw">=</span> df)
+
+<span class="r-cmt"># Équation du modèle ajusté :</span>
+<span class="r-cmt">## log(value) = 3.2980 + 1.1876 · log(wage)</span></pre>
+            </div>
+
+            <p>
+                Le coefficient β₁ ≈ 1,19 s'interprète comme une <span class="highlight">élasticité</span> : une hausse de 1 %
+                du salaire est associée à une hausse d'environ 1,19 % de la valeur marchande. La relation est donc légèrement
+                plus que proportionnelle.
+            </p>
+
+            <h3>Validation par l'analyse des résidus</h3>
+            <p>
+                La comparaison des résidus confirme le choix de la transformation. Le modèle linéaire brut présente une structure
+                en entonnoir caractéristique d'une <span class="highlight">hétéroscédasticité</span> (la variance des erreurs
+                augmente avec les valeurs ajustées), tandis que le modèle double log produit des résidus nettement plus homogènes
+                et centrés autour de zéro.
+            </p>
+
+            <div class="fig-grid single">
+                <figure class="fig-card">
+                    <img src="../images/biv-wage-residus.png" alt="Comparaison des résidus modèle linéaire brut vs double log">
+                    <figcaption>Résidus du modèle linéaire brut (entonnoir) vs modèle double log (homogène)</figcaption>
+                </figure>
+            </div>
+
+            <p>
+                La même démarche a été appliquée aux autres variables offensives (GCA, SCA, xAG, PPA), avec des transformations
+                adaptées à chaque cas (double log pour le salaire et xAG, Y log + X racine carrée pour les variables de comptage
+                comme GCA, SCA et PPA). Dans tous les cas, le modèle transformé corrige l'hétéroscédasticité du modèle brut.
+            </p>
+
+            <!-- ===================== CONCLUSION ===================== -->
+            <h2>Conclusion</h2>
+            <p>
+                Cette SAE illustre l'importance du <span class="highlight">type de données</span> dans le choix de la modélisation :
+                variable cible asymétrique nécessitant une transformation logarithmique, variables qualitatives (poste, championnat)
+                traitées par ANOVA, et variables de comptage demandant des transformations racine carrée. Les tests statistiques
+                ont permis de valider rigoureusement les effets : le championnat (p &lt; 2,2e-16) influence bien plus fortement la
+                valeur marchande que le poste (p = 0,00529). L'analyse bivariée et l'étude systématique des résidus orientent
+                vers un modèle de régression travaillant sur <code>log(value)</code>, dans lequel le salaire et les variables
+                offensives constitueraient les principaux prédicteurs.
+            </p>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-banner"><h2>Contact</h2></div>
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-item"><a href="https://www.linkedin.com/in/thibaud-valette-7a4451330/" target="_blank" class="linkedin-link"><strong>LinkedIn</strong><span>Voir mon profil</span></a></div>
+                <div class="contact-item"><strong>Mail</strong><span>vlt.thibaud@gmail.com</span></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container"><p>&copy; 2026 Thibaud Valette. Tous droits réservés.</p></div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.nav-dropdown').classList.toggle('open');
+            });
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-dropdown')) {
+                document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+            }
+        });
+    </script>
+</body>
+</html>

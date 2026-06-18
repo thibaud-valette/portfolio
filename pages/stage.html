@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Stage | Thibaud Valette</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .sae-section {
+            padding: 60px 0 80px;
+        }
+
+        .sae-section h2 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--header-bg);
+            margin: 0 0 18px;
+            border-left: 4px solid var(--accent-green);
+            padding-left: 14px;
+        }
+
+        .sae-section h3 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--header-bg);
+            margin: 40px 0 14px;
+            padding-left: 10px;
+            border-left: 2px solid rgba(62,201,167,0.4);
+        }
+
+        .sae-section p {
+            color: var(--text-grey);
+            font-size: 0.98rem;
+            line-height: 1.75;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        /* Bandeau confidentialité */
+        .confidential-banner {
+            background: rgba(255,166,87,0.08);
+            border: 1px solid rgba(255,166,87,0.3);
+            border-radius: 10px;
+            padding: 18px 24px;
+            margin: 0 0 48px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .confidential-banner .cb-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            line-height: 1.5;
+        }
+
+        .confidential-banner p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--text-grey);
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        /* Carte infos clés */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 0 0 48px;
+        }
+
+        .info-box {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 18px 22px;
+            border-left: 3px solid var(--accent-green);
+        }
+
+        .info-box .info-label {
+            font-size: 0.75rem;
+            color: var(--text-grey);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+            font-family: 'Sora', sans-serif;
+        }
+
+        .info-box .info-value {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-light);
+            font-family: 'Sora', sans-serif;
+        }
+
+        .info-box .info-desc {
+            font-size: 0.82rem;
+            color: var(--text-grey);
+            margin-top: 4px;
+        }
+
+        /* Pipeline COMB08 */
+        .pipeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin: 0 0 32px;
+        }
+
+        .pipeline-step {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            position: relative;
+            padding: 0 0 28px 0;
+        }
+
+        .pipeline-step:last-child {
+            padding-bottom: 0;
+        }
+
+        .pipeline-step:not(:last-child)::before {
+            content: "";
+            position: absolute;
+            left: 21px;
+            top: 44px;
+            bottom: -4px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-green), rgba(62,201,167,0.2));
+        }
+
+        .pipeline-num {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            color: var(--header-bg);
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+
+        .pipeline-content {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 16px 22px;
+            flex-grow: 1;
+        }
+
+        .pipeline-content h4 {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin: 0 0 6px;
+        }
+
+        .pipeline-content p {
+            margin: 0;
+            font-size: 0.88rem;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        /* Liste méthodes */
+        .method-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 32px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .method-list li {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 14px 18px;
+            font-size: 0.9rem;
+            color: var(--text-grey);
+            line-height: 1.5;
+            border-left: 3px solid rgba(62,201,167,0.4);
+        }
+
+        .method-list li strong {
+            color: var(--text-light);
+            font-family: 'Sora', sans-serif;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .method-list li.reference {
+            border-left-color: var(--accent-green);
+        }
+
+        /* Familles d'indicateurs */
+        .indicator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 0 0 32px;
+        }
+
+        .indicator-box {
+            background: var(--hero-bg);
+            border-radius: 10px;
+            padding: 20px 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .indicator-box h4 {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            margin: 0 0 10px;
+        }
+
+        .indicator-box ul {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 0.85rem;
+            color: var(--text-grey);
+            line-height: 1.6;
+        }
+
+        /* Outils / badges */
+        .tools-block {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin: 0 0 32px;
+        }
+
+        .tools-block h4 {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin: 0 0 14px;
+        }
+
+        .tools-block h4:not(:first-child) {
+            margin-top: 24px;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tool-badge {
+            background: rgba(62,201,167,0.12);
+            color: var(--accent-green);
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.82rem;
+            padding: 5px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(62,201,167,0.25);
+        }
+
+        .tool-badge.lang {
+            background: var(--accent-green);
+            color: var(--header-bg);
+            font-weight: 700;
+        }
+
+        /* Compétences PN */
+        .pn-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: 0 0 32px;
+        }
+
+        .pn-item {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 18px 22px;
+        }
+
+        .pn-item-head {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .pn-badge {
+            background: var(--accent-green);
+            color: var(--header-bg);
+            font-family: 'Sora', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pn-item-head .pn-title {
+            font-size: 0.92rem;
+            color: var(--text-light);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .pn-item p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-grey);
+            line-height: 1.65;
+            text-align: left;
+        }
+
+        @media (max-width: 768px) {
+            .info-grid      { grid-template-columns: 1fr; }
+            .method-list    { grid-template-columns: 1fr; }
+            .indicator-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo"><a href="../index.html">Thibaud Valette</a></div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="traitement.html">Le Traitement</a></li>
+                    <li><a href="analyse.html">L'Analyse</a></li>
+                    <li><a href="modelisation.html">La Modélisation</a></li>
+                    <li><a href="valorisation.html">La Valorisation</a></li>
+                    <li class="nav-dropdown">
+                        <button class="nav-dropdown-trigger">Plus <span class="arrow">▼</span></button>
+                        <div class="dropdown-menu">
+                            <a href="stage.html" class="active">Mon Stage</a>
+                            <a href="projection.html">Projection BUT 3</a>
+                        </div>
+                    </li>
+                    <li><a href="#contact" class="btn-contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section hero-inner">
+        <div class="container">
+            <h1>Mon Stage</h1>
+            <p class="description">12 semaines à Statistique Canada · Méthodologie d'enquête</p>
+        </div>
+    </section>
+
+    <section class="sae-section">
+        <div class="container">
+
+            <!-- Bandeau confidentialité -->
+            <div class="confidential-banner">
+                <span class="cb-icon">🔒</span>
+                <p>
+                    Les résultats chiffrés, données et sorties de modèles produits durant ce stage sont
+                    <strong>confidentiels</strong>. Cette page décrit uniquement les méthodes, démarches et outils
+                    mobilisés, sans divulguer aucune donnée ni résultat numérique.
+                </p>
+            </div>
+
+            <!-- Infos clés -->
+            <div class="info-grid">
+                <div class="info-box">
+                    <div class="info-label">Organisme</div>
+                    <div class="info-value">Statistique Canada</div>
+                    <div class="info-desc">Agence nationale de statistique · Ottawa</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-label">Durée</div>
+                    <div class="info-value">12 semaines</div>
+                    <div class="info-desc">30 mars - 19 juin 2026</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-label">Équipe</div>
+                    <div class="info-value">Unité de pondération</div>
+                    <div class="info-desc">Méthodes de la statistique de la santé</div>
+                </div>
+            </div>
+
+            <!-- Contexte -->
+            <h2>Contexte du stage</h2>
+            <p>
+                J'ai réalisé mon stage à <span class="highlight">Statistique Canada</span>, l'agence nationale de statistique
+                du Canada qui produit les données orientant les politiques publiques du pays. J'étais intégré à la Division des
+                méthodes de la statistique sociale, au sein de l'Unité de pondération de la Section des méthodes de la statistique
+                de la santé, une équipe de 5 personnes. Le travail s'est déroulé en <span class="highlight">mode hybride</span>
+                (bureau et télétravail) dans un environnement bilingue français/anglais.
+            </p>
+
+            <!-- Sujet -->
+            <h2>Le sujet : l'ajustement pour la non-réponse</h2>
+            <p>
+                Mon stage portait sur l'<span class="highlight">Enquête sur la santé dans les collectivités canadiennes (ESCC)</span>,
+                la principale enquête de santé au Canada. Un problème majeur touche aujourd'hui toutes les enquêtes : la baisse des
+                taux de réponse. Lorsqu'une personne sélectionnée ne répond pas, un <span class="highlight">biais statistique</span>
+                peut apparaître, car les non-répondants ont souvent des caractéristiques différentes des répondants.
+            </p>
+            <p>
+                Pour compenser, on ajuste les <span class="highlight">poids</span> des répondants afin que leurs réponses reflètent
+                aussi les personnes manquantes. C'est cet ajustement au niveau de la personne, une étape précise dans la chaîne de
+                pondération de l'enquête, qui était au cœur de mon stage.
+            </p>
+
+            <!-- Objectif 1 -->
+            <h2>Objectif 1 : conversion et automatisation (SAS → R)</h2>
+            <p>
+                L'agence utilisait des programmes SAS pour réaliser cet ajustement. Ma première mission a été de les
+                <span class="highlight">traduire en R</span> tout en automatisant un maximum d'étapes auparavant manuelles.
+                Le programme principal, COMB08, suit un pipeline en cinq étapes que j'ai entièrement reprogrammé :
+            </p>
+
+            <div class="pipeline">
+                <div class="pipeline-step">
+                    <div class="pipeline-num">1</div>
+                    <div class="pipeline-content">
+                        <h4>Sélection de variables par tests du Chi-Deux</h4>
+                        <p>Fonction R personnalisée appliquant automatiquement toute la checklist méthodologique interne : table de contingence pondérée, test de Pearson, test du rapport de vraisemblance, interception des alertes sur effectifs théoriques faibles, décision automatique KEEP / EXCLUDE.</p>
+                    </div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="pipeline-num">2</div>
+                    <div class="pipeline-content">
+                        <h4>Vérification de la multicolinéarité</h4>
+                        <p>Fonction itérative utilisant le VIF et l'indice de condition pour éliminer les variables problématiques une par une.</p>
+                    </div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="pipeline-num">3</div>
+                    <div class="pipeline-content">
+                        <h4>Régression logistique</h4>
+                        <p>Modèle à effets principaux avec sélection stepwise (critère AIC), puis test d'un modèle avec interactions. Automatisation de la détection de quasi-séparation complète et de la génération des termes d'interaction.</p>
+                    </div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="pipeline-num">4</div>
+                    <div class="pipeline-content">
+                        <h4>Création des Groupes Homogènes de Réponse (RHG)</h4>
+                        <p>Clustering k-means par province, suivi d'un algorithme de fusion séquentiel entièrement reprogrammé.</p>
+                    </div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="pipeline-num">5</div>
+                    <div class="pipeline-content">
+                        <h4>Ajustement final et validations</h4>
+                        <p>Redistribution des poids au sein de chaque groupe, puis 6 contrôles qualité automatisés (absence de valeurs manquantes, seuils de répondants, conservation des totaux de poids par province…).</p>
+                    </div>
+                </div>
+            </div>
+
+            <p>
+                Un second programme, COMB09, applique le même ajustement aux <span class="highlight">1 000 poids bootstrap</span>
+                servant à estimer les intervalles de confiance. J'ai opté pour une approche vectorisée : les 1 000 colonnes sont
+                ajustées simultanément, sans boucle, ce qui rend le code plus rapide et plus lisible. J'ai également introduit
+                l'application stricte des <span class="highlight">règles de nesting géographique</span> (lorsque des variables
+                géographiques sont emboîtées, seule la plus granulaire est conservée), une règle présente dans les directives
+                internes mais pas strictement appliquée dans le code SAS d'origine.
+            </p>
+
+            <!-- Objectif 2 -->
+            <h2>Objectif 2 : exploration de méthodes alternatives</h2>
+            <p>
+                Une fois le pipeline converti et validé, j'ai comparé <span class="highlight">cinq méthodes statistiques</span>
+                pour déterminer s'il existait une meilleure technique d'ajustement de la non-réponse :
+            </p>
+
+            <ul class="method-list">
+                <li class="reference">
+                    <strong>Régression logistique</strong>
+                    Méthode de référence, actuellement en production
+                </li>
+                <li>
+                    <strong>LASSO</strong>
+                    Régression pénalisée L1 : sélection automatique de variables
+                </li>
+                <li>
+                    <strong>Ridge</strong>
+                    Régression pénalisée L2 : réduction de tous les coefficients
+                </li>
+                <li>
+                    <strong>Random Forest</strong>
+                    500 arbres indépendants moyennés
+                </li>
+                <li>
+                    <strong>BART</strong>
+                    200 petits arbres bayésiens avec prior pénalisant la complexité
+                </li>
+            </ul>
+
+            <p>
+                Pour garantir une comparaison équitable, j'ai construit un <span class="highlight">cadre d'évaluation standardisé</span> :
+                chaque méthode passe par exactement le même processus de regroupement et d'ajustement, puis est évaluée selon les
+                mêmes indicateurs, répartis en trois familles.
+            </p>
+
+            <div class="indicator-grid">
+                <div class="indicator-box">
+                    <h4>Qualité du modèle</h4>
+                    <ul>
+                        <li>AUC globale et par province</li>
+                        <li>Score de Brier</li>
+                    </ul>
+                </div>
+                <div class="indicator-box">
+                    <h4>Stabilité des poids</h4>
+                    <ul>
+                        <li>Coefficient de variation</li>
+                        <li>Variance des facteurs d'ajustement</li>
+                    </ul>
+                </div>
+                <div class="indicator-box">
+                    <h4>Qualité des groupes</h4>
+                    <ul>
+                        <li>Nombre de RHG</li>
+                        <li>Homogénéité interne</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p>
+                Un indicateur final synthétise l'ensemble : la <span class="highlight">largeur de l'intervalle de confiance</span>
+                sur une variable d'intérêt, calculée à partir des 1 000 poids bootstrap ajustés par chaque méthode. Ce cadre m'a
+                permis de formuler une recommandation argumentée à l'équipe de méthodologie.
+            </p>
+
+            <!-- Outils -->
+            <h2>Outils et technologies maîtrisés</h2>
+            <div class="tools-block">
+                <h4>Langages</h4>
+                <div class="badge-row">
+                    <span class="tool-badge lang">R</span>
+                    <span class="tool-badge lang">SAS</span>
+                </div>
+                <h4>Manipulation &amp; visualisation</h4>
+                <div class="badge-row">
+                    <span class="tool-badge">dplyr</span>
+                    <span class="tool-badge">tidyr</span>
+                    <span class="tool-badge">ggplot2</span>
+                </div>
+                <h4>Modélisation</h4>
+                <div class="badge-row">
+                    <span class="tool-badge">glm</span>
+                    <span class="tool-badge">glmnet</span>
+                    <span class="tool-badge">ranger</span>
+                    <span class="tool-badge">dbarts</span>
+                    <span class="tool-badge">tidymodels</span>
+                </div>
+                <h4>Diagnostic &amp; évaluation</h4>
+                <div class="badge-row">
+                    <span class="tool-badge">car (VIF)</span>
+                    <span class="tool-badge">olsrr</span>
+                    <span class="tool-badge">pROC</span>
+                </div>
+            </div>
+
+            <!-- Compétences PN -->
+            <h2>Compétences du Programme National mobilisées</h2>
+            <p>
+                Ce stage a mobilisé un large éventail de compétences du PN. Voici celles dont le lien avec mon travail est le plus
+                direct, illustrées par un exemple concret.
+            </p>
+
+            <div class="pn-list">
+                <div class="pn-item">
+                    <div class="pn-item-head">
+                        <span class="pn-badge">AC21.04</span>
+                        <span class="pn-title">Comprendre la nécessité de tester, corriger et documenter un programme</span>
+                    </div>
+                    <p>Chaque programme R traduit du SAS a été validé par comparaison des résultats (p-values identiques, totaux de poids conservés). J'ai implémenté 6 contrôles qualité automatisés et documenté l'ensemble du code.</p>
+                </div>
+                <div class="pn-item">
+                    <div class="pn-item-head">
+                        <span class="pn-badge">AC21.05</span>
+                        <span class="pn-title">Apprécier l'intérêt de briques logicielles existantes et savoir les utiliser</span>
+                    </div>
+                    <p>J'ai utilisé de nombreux packages R spécialisés en comprenant leurs spécificités et limites : par exemple, le package caret ne supportait pas la restriction du max.depth, ce qui m'a conduit à migrer vers tidymodels.</p>
+                </div>
+                <div class="pn-item">
+                    <div class="pn-item-head">
+                        <span class="pn-badge">AC22.01</span>
+                        <span class="pn-title">Prendre conscience de la différence entre modélisation statistique et analyse exploratoire</span>
+                    </div>
+                    <p>Mon stage était entièrement centré sur la modélisation statistique (estimation de probabilités de réponse par régression logistique, LASSO, Ridge, Random Forest, BART), et non sur de l'analyse exploratoire, dans un contexte de production officielle.</p>
+                </div>
+                <div class="pn-item">
+                    <div class="pn-item-head">
+                        <span class="pn-badge">AC22.04</span>
+                        <span class="pn-title">Appréhender l'idée de confronter une hypothèse avec la réalité pour prendre une décision</span>
+                    </div>
+                    <p>L'hypothèse de départ était la suivante : « une méthode plus avancée pourrait mieux ajuster la non-réponse que la régression logistique ». Je l'ai confrontée à des résultats empiriques sur données réelles, ce qui m'a conduit à une recommandation nuancée.</p>
+                </div>
+                <div class="pn-item">
+                    <div class="pn-item-head">
+                        <span class="pn-badge">AC22.05</span>
+                        <span class="pn-title">Apprécier les limites de validité et les conditions d'application d'une analyse</span>
+                    </div>
+                    <p>J'ai constaté que les améliorations observées étaient très faibles et qu'il faudrait valider sur plusieurs cycles d'enquête avant tout changement en production. J'ai aussi observé le compromis biais-variance : un modèle excellent en prédiction ne produit pas forcément les estimations finales les plus fiables.</p>
+                </div>
+                <div class="pn-item">
+                    <div class="pn-item-head">
+                        <span class="pn-badge">AC23.03</span>
+                        <span class="pn-title">Saisir la nécessité de choisir des indicateurs pertinents pour communiquer sur les résultats</span>
+                    </div>
+                    <p>J'ai conçu un cadre d'évaluation en 3 familles d'indicateurs, complété d'un indicateur final (largeur de l'intervalle de confiance), en m'appuyant sur un document méthodologique interne. Ce choix était crucial pour comparer les méthodes de façon juste et complète.</p>
+                </div>
+                <div class="pn-item">
+                    <div class="pn-item-head">
+                        <span class="pn-badge">AC23.04</span>
+                        <span class="pn-title">Prendre conscience de la rigueur requise dans ses productions et dans la communication à leur propos</span>
+                    </div>
+                    <p>Travailler dans un organisme statistique national exige une rigueur absolue : chaque résultat validé, chaque choix documenté, et une communication précise (le rapport inclut un disclaimer officiel de Statistique Canada).</p>
+                </div>
+                <div class="pn-item">
+                    <div class="pn-item-head">
+                        <span class="pn-badge">AC24.03EMS</span>
+                        <span class="pn-title">Comprendre l'impact du type de données sur le choix de la modélisation à mettre en œuvre</span>
+                    </div>
+                    <p>Les variables catégorielles devaient être transformées en indicatrices binaires pour les méthodes régularisées et BART, alors que la régression logistique les gère nativement. Les poids d'enquête non entiers ont imposé la famille quasibinomiale plutôt que binomiale.</p>
+                </div>
+                <div class="pn-item">
+                    <div class="pn-item-head">
+                        <span class="pn-badge">AC24.05EMS</span>
+                        <span class="pn-title">Réaliser l'importance de la mise en œuvre d'une procédure de test statistique pour valider ou non une hypothèse</span>
+                    </div>
+                    <p>Les tests du Chi-Deux constituaient la première étape de la sélection de variables : chaque variable candidate était testée (test de Pearson + rapport de vraisemblance) avec un seuil de significativité de 5 % pour décider de son inclusion ou exclusion.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-banner"><h2>Contact</h2></div>
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-item"><a href="https://www.linkedin.com/in/thibaud-valette-7a4451330/" target="_blank" class="linkedin-link"><strong>LinkedIn</strong><span>Voir mon profil</span></a></div>
+                <div class="contact-item"><strong>Mail</strong><span>vlt.thibaud@gmail.com</span></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container"><p>&copy; 2026 Thibaud Valette. Tous droits réservés.</p></div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.nav-dropdown').classList.toggle('open');
+            });
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-dropdown')) {
+                document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+            }
+        });
+    </script>
+</body>
+</html>

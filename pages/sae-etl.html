@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAE · Alimentation entrepôt Talend | Thibaud Valette</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .sae-section {
+            padding: 60px 0 80px;
+        }
+
+        .sae-section h2 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--header-bg);
+            margin: 0 0 18px;
+            border-left: 4px solid var(--accent-green);
+            padding-left: 14px;
+        }
+
+        .sae-section p {
+            color: var(--text-grey);
+            font-size: 0.98rem;
+            line-height: 1.75;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        /* Apprentissages critiques */
+        .ac-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 48px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .ac-list li {
+            background: var(--card-bg);
+            color: var(--text-light);
+            border-radius: 8px;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .ac-badge {
+            background: var(--accent-green);
+            color: var(--header-bg);
+            font-family: 'Sora', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* Talend screenshots */
+        .talend-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 0 0 48px;
+        }
+
+        .talend-grid.single {
+            grid-template-columns: 1fr;
+        }
+
+        .talend-figure {
+            background: var(--hero-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .talend-figure img {
+            width: 100%;
+            display: block;
+        }
+
+        .talend-figure figcaption {
+            padding: 12px 16px;
+            font-size: 0.82rem;
+            color: var(--text-grey);
+            font-style: italic;
+            text-align: center;
+            background: var(--hero-bg);
+        }
+
+        @media (max-width: 768px) {
+            .ac-list { grid-template-columns: 1fr; }
+            .talend-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo"><a href="../index.html">Thibaud Valette</a></div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="traitement.html" class="active">Le Traitement</a></li>
+                    <li><a href="analyse.html">L'Analyse</a></li>
+                    <li><a href="modelisation.html">La Modélisation</a></li>
+                    <li><a href="valorisation.html">La Valorisation</a></li>
+                    <li class="nav-dropdown">
+                        <button class="nav-dropdown-trigger">Plus <span class="arrow">▼</span></button>
+                        <div class="dropdown-menu">
+                            <a href="stage.html">Mon Stage</a>
+                            <a href="projection.html">Projection BUT 3</a>
+                        </div>
+                    </li>
+                    <li><a href="#contact" class="btn-contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section hero-inner">
+        <div class="container">
+            <h1>Alimentation d'un entrepôt de données<br>avec Talend</h1>
+            <p class="description">SAE · Compétence Traitement · ETL &amp; Systèmes décisionnels</p>
+        </div>
+    </section>
+
+    <section class="sae-section">
+        <div class="container">
+
+            <!-- Apprentissages critiques -->
+            <h2>Apprentissages critiques mobilisés</h2>
+            <ul class="ac-list">
+                <li>
+                    <span class="ac-badge">AC21.01</span>
+                    Comprendre l'organisation des données de l'entreprise
+                </li>
+                <li>
+                    <span class="ac-badge">AC21.02</span>
+                    Réaliser le rôle central et spécifique de l'entrepôt de données dans la chaîne décisionnelle
+                </li>
+                <li>
+                    <span class="ac-badge">AC21.03</span>
+                    Identifier et résoudre les problèmes d'intégration de sources complémentaires et hétérogènes
+                </li>
+                <li>
+                    <span class="ac-badge">AC21.04</span>
+                    Comprendre la nécessité de tester, corriger et documenter un programme
+                </li>
+                <li>
+                    <span class="ac-badge">AC21.05</span>
+                    Apprécier l'intérêt de briques logicielles existantes et savoir les utiliser
+                </li>
+                <li>
+                    <span class="ac-badge">AC23.03</span>
+                    Saisir la nécessité de choisir des indicateurs pertinents pour communiquer sur les résultats
+                </li>
+                <li>
+                    <span class="ac-badge">AC23.04</span>
+                    Prendre conscience de la rigueur requise dans ses productions et dans la communication à leur propos
+                </li>
+            </ul>
+
+            <!-- Contexte -->
+            <h2>Contexte de la SAE</h2>
+            <p>
+                Cette SAE nous a placés en situation concrète de gestion d'un <span class="highlight">entrepôt de données</span>.
+                La mission consistait à alimenter cet entrepôt à partir de plusieurs sources existantes aux formats hétérogènes,
+                en passant par la conception et la mise en œuvre d'un pipeline <span class="highlight">ETL (Extract, Transform, Load)</span>
+                avec l'outil du marché <strong>Talend Open Studio</strong>.
+            </p>
+            <p>
+                Le travail a impliqué d'analyser la structure de l'entrepôt cible, d'identifier les transformations nécessaires
+                pour chaque source (données clients, commandes, vendeurs…), de gérer les problèmes d'intégration
+                entre sources complémentaires et hétérogènes, puis de tester et documenter les jobs produits.
+            </p>
+
+            <!-- ETL : alimentation des dimensions -->
+            <h2>Pipeline ETL · Alimentation des dimensions</h2>
+            <p>
+                L'alimentation des <span class="highlight">tables de dimension</span> constitue la première étape du pipeline.
+                Chaque job Talend extrait les données depuis les sources, applique les transformations requises
+                (jointures, nettoyage, gestion des doublons via lookup) et les charge dans les tables cibles de l'entrepôt.
+            </p>
+
+            <div class="talend-grid">
+                <figure class="talend-figure">
+                    <img src="../images/entrepot.png" alt="Job Talend · Alimentation zone de travail (clients et commandes)">
+                    <figcaption>Alimentation de la zone de travail · jointures et extraction depuis les sources clients et commandes</figcaption>
+                </figure>
+                <figure class="talend-figure">
+                    <img src="../images/dimclient.png" alt="Job Talend · Dimension clients avec gestion SCD (tMap + lookup)">
+                    <figcaption>Dimension clients · gestion des mises à jour et insertions via tMap et lookup (SCD)</figcaption>
+                </figure>
+            </div>
+
+            <!-- ETL : table de faits -->
+            <h2>Pipeline ETL · Alimentation de la table de faits</h2>
+            <p>
+                Une fois les dimensions alimentées, le job suivant prend en charge la <span class="highlight">table de faits</span>.
+                Il consolide les données de commandes en les enrichissant des clés de substitution issues des différentes
+                dimensions (clients, vendeurs, temps), puis insère les lignes de faits agrégées dans l'entrepôt final.
+            </p>
+
+            <div class="talend-grid single">
+                <figure class="talend-figure">
+                    <img src="../images/base.png" alt="Job Talend · Alimentation table de faits TDF22BASE">
+                    <figcaption>Alimentation de la table de faits · lookup sur les dimensions clients, temps et vendeurs, insertion dans TDF22BASE</figcaption>
+                </figure>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-banner"><h2>Contact</h2></div>
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-item"><a href="https://www.linkedin.com/in/thibaud-valette-7a4451330/" target="_blank" class="linkedin-link"><strong>LinkedIn</strong><span>Voir mon profil</span></a></div>
+                <div class="contact-item"><strong>Mail</strong><span>vlt.thibaud@gmail.com</span></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container"><p>&copy; 2026 Thibaud Valette. Tous droits réservés.</p></div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.nav-dropdown').classList.toggle('open');
+            });
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-dropdown')) {
+                document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+            }
+        });
+    </script>
+</body>
+</html>

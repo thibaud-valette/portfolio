@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projection BUT 3 | Thibaud Valette</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .sae-section {
+            padding: 60px 0 80px;
+        }
+
+        .sae-section h2 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--header-bg);
+            margin: 0 0 18px;
+            border-left: 4px solid var(--accent-green);
+            padding-left: 14px;
+        }
+
+        .sae-section p {
+            color: var(--text-grey);
+            font-size: 0.98rem;
+            line-height: 1.75;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        /* Axe de renforcement */
+        .axe {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px 32px;
+            margin: 0 0 28px;
+        }
+
+        .axe-head {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .axe-num {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: var(--accent-green);
+            color: var(--header-bg);
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .axe-head h3 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .axe > p {
+            color: var(--text-light);
+            font-size: 0.94rem;
+            line-height: 1.7;
+            text-align: justify;
+            margin-bottom: 22px;
+        }
+
+        .axe .axe-why {
+            background: rgba(255,166,87,0.07);
+            border-left: 3px solid #ffa657;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 18px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .axe .axe-why strong {
+            color: var(--text-light);
+        }
+
+        /* Bloc SAÉ associées */
+        .levers-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-green);
+            margin: 0 0 14px;
+        }
+
+        .lever {
+            background: var(--hero-bg);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+        }
+
+        .lever:last-child {
+            margin-bottom: 0;
+        }
+
+        .lever-head {
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .lever-code {
+            background: var(--accent-green);
+            color: var(--header-bg);
+            font-family: 'Sora', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .lever-code.res {
+            background: rgba(62,201,167,0.18);
+            color: var(--accent-green);
+            border: 1px solid rgba(62,201,167,0.4);
+        }
+
+        .lever-name {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .lever p {
+            margin: 0;
+            font-size: 0.87rem;
+            color: var(--text-grey);
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        /* Perspectives */
+        .perspective-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 0 0 16px;
+        }
+
+        .perspective-box {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 24px 26px;
+            border-top: 3px solid var(--accent-green);
+        }
+
+        .perspective-box .pb-tag {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-green);
+            margin-bottom: 8px;
+        }
+
+        .perspective-box h4 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin: 0 0 10px;
+        }
+
+        .perspective-box p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.65;
+            text-align: left;
+        }
+
+        @media (max-width: 768px) {
+            .perspective-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo"><a href="../index.html">Thibaud Valette</a></div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="traitement.html">Le Traitement</a></li>
+                    <li><a href="analyse.html">L'Analyse</a></li>
+                    <li><a href="modelisation.html">La Modélisation</a></li>
+                    <li><a href="valorisation.html">La Valorisation</a></li>
+                    <li class="nav-dropdown">
+                        <button class="nav-dropdown-trigger">Plus <span class="arrow">▼</span></button>
+                        <div class="dropdown-menu">
+                            <a href="stage.html">Mon Stage</a>
+                            <a href="projection.html" class="active">Projection BUT 3</a>
+                        </div>
+                    </li>
+                    <li><a href="#contact" class="btn-contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section hero-inner">
+        <div class="container">
+            <h1>Projection BUT 3</h1>
+            <p class="description">Objectifs et perspectives pour la troisième année</p>
+        </div>
+    </section>
+
+    <section class="sae-section">
+        <div class="container">
+
+            <!-- Intro -->
+            <h2>Ma démarche pour la 3ème année</h2>
+            <p>
+                À l'issue de mes deux premières années et de mon stage à Statistique Canada, j'ai identifié deux axes de compétences
+                que je souhaite particulièrement développer en troisième année de BUT, dans le parcours
+                <span class="highlight">EMS (Exploration et Modélisation Statistique)</span>. Pour chacun, je m'appuie sur les SAÉ
+                et ressources concrètes du programme qui me permettront de progresser.
+            </p>
+
+            <!-- AXE 1 -->
+            <div class="axe">
+                <div class="axe-head">
+                    <div class="axe-num">1</div>
+                    <h3>Machine learning et modélisation avancée</h3>
+                </div>
+                <p>
+                    C'est le domaine qui me passionne le plus et celui dans lequel je veux aller le plus loin. Mon stage m'a permis
+                    d'acquérir des bases solides en apprentissage statistique (régression logistique, LASSO, Ridge, Random Forest,
+                    BART) dans un cadre de production officielle. Je souhaite désormais approfondir ces méthodes : mieux comprendre
+                    leurs fondements théoriques, savoir optimiser leurs hyperparamètres, traiter la question du surapprentissage et
+                    de la robustesse, et étendre mon champ aux données complexes et de grande dimension.
+                </p>
+                <div class="axe-why">
+                    <strong>Mon ambition</strong> : faire de la modélisation prédictive ma spécialité. La 3ème année est l'occasion
+                    de structurer et d'enrichir les acquis de mon stage, puis de les confronter à de nouveaux types de données
+                    (text mining, images, flux massifs).
+                </div>
+
+                <div class="levers-title">SAÉ et ressources qui me permettront de progresser</div>
+
+                <div class="lever">
+                    <div class="lever-head">
+                        <span class="lever-code">SAÉ 5.03</span>
+                        <span class="lever-name">Mise en œuvre d'un processus de Datamining</span>
+                    </div>
+                    <p>Cette SAÉ met en situation de classement et prédiction d'une variable cible par apprentissage supervisé, en mettant en œuvre et comparant plusieurs méthodes de fouille de données. Elle aborde directement la préparation des données, l'optimisation des paramètres, le surapprentissage et la validation de la robustesse : autant de points que je veux maîtriser au-delà de mes acquis de stage.</p>
+                </div>
+
+                <div class="lever">
+                    <div class="lever-head">
+                        <span class="lever-code">SAÉ 6.EMS.01</span>
+                        <span class="lever-name">Modélisation statistique pour les données complexes et le Big Data</span>
+                    </div>
+                    <p>Cette SAÉ pousse la modélisation vers les données complexes ou de grande dimension, là où les techniques classiques sur tableaux individus/variables sont mises en défaut (text mining, classification de courbes, analyse d'images, données manquantes). C'est l'aboutissement de mon axe machine learning, en lien avec des problématiques métier réelles.</p>
+                </div>
+
+                <div class="lever">
+                    <div class="lever-head">
+                        <span class="lever-code res">R5.EMS.06</span>
+                        <span class="lever-name">Modélisation statistique avancée</span>
+                    </div>
+                    <p>La ressource du parcours EMS qui me donnera les bases théoriques pour aller plus loin que les modèles que j'ai déjà manipulés.</p>
+                </div>
+
+                <div class="lever">
+                    <div class="lever-head">
+                        <span class="lever-code res">R6.EMS.05</span>
+                        <span class="lever-name">Apprentissage statistique pour l'IA</span>
+                    </div>
+                    <p>Cette ressource du semestre 6 cible directement les mécanismes de l'apprentissage statistique appliqué à l'intelligence artificielle, dans le prolongement direct de mon expérience de stage.</p>
+                </div>
+            </div>
+
+            <!-- AXE 2 -->
+            <div class="axe">
+                <div class="axe-head">
+                    <div class="axe-num">2</div>
+                    <h3>Maîtrise complète de la chaîne de la donnée</h3>
+                </div>
+                <p>
+                    Au-delà de la modélisation, je veux devenir un profil <span class="highlight">polyvalent</span>, capable
+                    d'intervenir sur l'ensemble de la chaîne décisionnelle, de la collecte et du stockage jusqu'à l'analyse. Je
+                    maîtrise déjà les bases du SQL et de l'ETL (vues en 2ème année et appliquées lors de ma SAÉ sous Talend), et je
+                    souhaite étendre cette maîtrise aux architectures de stockage modernes : entrepôts de données, environnements
+                    NoSQL et gestion des grands volumes.
+                </p>
+                <div class="axe-why">
+                    <strong>Mon ambition</strong> : couvrir la donnée de bout en bout. Un bon modèle repose toujours sur des données
+                    bien collectées, structurées et stockées. Renforcer cette dimension fera de moi un data scientist complet,
+                    autonome sur l'amont comme sur l'aval de la chaîne.
+                </div>
+
+                <div class="levers-title">SAÉ et ressources qui me permettront de progresser</div>
+
+                <div class="lever">
+                    <div class="lever-head">
+                        <span class="lever-code">SAÉ 5.02</span>
+                        <span class="lever-name">Migration de données vers ou depuis un environnement NoSQL</span>
+                    </div>
+                    <p>Cette SAÉ place l'étudiant en situation de portage d'une base relationnelle vers du NoSQL (et inversement) : s'approprier le modèle source, concevoir le modèle cible adapté, développer les programmes de migration et valider le résultat. C'est exactement le type de travail qui me permettra de comprendre en profondeur les spécificités des différents modèles de stockage.</p>
+                </div>
+
+                <div class="lever">
+                    <div class="lever-head">
+                        <span class="lever-code res">R5.01</span>
+                        <span class="lever-name">Bases de données NoSQL</span>
+                    </div>
+                    <p>La ressource théorique qui accompagne la SAÉ 5.02 et me donnera les fondations sur les différentes familles de bases NoSQL et leurs cas d'usage.</p>
+                </div>
+
+                <div class="lever">
+                    <div class="lever-head">
+                        <span class="lever-code res">R6.01</span>
+                        <span class="lever-name">Big Data : enjeux, stockage et extraction</span>
+                    </div>
+                    <p>Cette ressource du semestre 6 prolonge l'axe vers la gestion des très grands volumes : enjeux du Big Data, solutions de stockage distribué et mécanismes d'extraction. Elle complète idéalement ma montée en compétence sur l'amont de la chaîne décisionnelle.</p>
+                </div>
+            </div>
+
+            <!-- Perspectives -->
+            <h2>Mes perspectives après le BUT</h2>
+            <p>
+                Ma troisième année de BUT se déroulera en alternance. À l'issue de cette dernière année, je souhaite poursuivre mes
+                études pour approfondir ma formation de statisticien.
+            </p>
+
+            <div class="perspective-grid">
+                <div class="perspective-box">
+                    <div class="pb-tag">Objectif principal</div>
+                    <h4>Cursus ingénieur à l'ENSAI</h4>
+                    <p>Mon objectif prioritaire est d'intégrer l'ENSAI (École Nationale de la Statistique et de l'Analyse de l'Information) en cursus ingénieur, afin de consolider mon profil en statistique et en science des données à un haut niveau.</p>
+                </div>
+                <div class="perspective-box">
+                    <div class="pb-tag">Alternative</div>
+                    <h4>Master en science des données</h4>
+                    <p>Si je ne suis pas admis à l'ENSAI, je m'orienterai vers un master en science des données, qui me permettra également de prolonger et d'approfondir les compétences développées durant le BUT.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-banner"><h2>Contact</h2></div>
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-item"><a href="https://www.linkedin.com/in/thibaud-valette-7a4451330/" target="_blank" class="linkedin-link"><strong>LinkedIn</strong><span>Voir mon profil</span></a></div>
+                <div class="contact-item"><strong>Mail</strong><span>vlt.thibaud@gmail.com</span></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container"><p>&copy; 2026 Thibaud Valette. Tous droits réservés.</p></div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.nav-dropdown').classList.toggle('open');
+            });
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-dropdown')) {
+                document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+            }
+        });
+    </script>
+</body>
+</html>

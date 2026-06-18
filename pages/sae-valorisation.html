@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAE · Reporting d'une analyse multivariée | Thibaud Valette</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .sae-section {
+            padding: 60px 0 80px;
+        }
+
+        .sae-section h2 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--header-bg);
+            margin: 0 0 18px;
+            border-left: 4px solid var(--accent-green);
+            padding-left: 14px;
+        }
+
+        .sae-section h3 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--header-bg);
+            margin: 40px 0 14px;
+            padding-left: 10px;
+            border-left: 2px solid rgba(62,201,167,0.4);
+        }
+
+        .sae-section p {
+            color: var(--text-grey);
+            font-size: 0.98rem;
+            line-height: 1.75;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        /* Apprentissages critiques */
+        .ac-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 48px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .ac-list li {
+            background: var(--card-bg);
+            color: var(--text-light);
+            border-radius: 8px;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .ac-badge {
+            background: var(--accent-green);
+            color: var(--header-bg);
+            font-family: 'Sora', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* R code block */
+        .r-block {
+            background: #0D1117;
+            border-radius: 10px;
+            padding: 28px 32px;
+            margin: 0 0 32px;
+            overflow-x: auto;
+            border: 1px solid rgba(62,201,167,0.15);
+        }
+
+        .r-block pre {
+            margin: 0;
+            font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
+            font-size: 0.88rem;
+            line-height: 1.75;
+            color: #e6edf3;
+        }
+
+        .r-kw   { color: #ff7b72; font-weight: 700; }
+        .r-fn   { color: #d2a8ff; }
+        .r-str  { color: #a5d6ff; }
+        .r-num  { color: #79c0ff; }
+        .r-cmt  { color: #6e7681; font-style: italic; }
+        .r-var  { color: #ffa657; }
+        .r-tbl  { color: #3ec9a7; }
+        .r-out  { color: #8b949e; }
+
+        /* Figures */
+        .fig-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 0 0 32px;
+        }
+
+        .fig-grid.single {
+            grid-template-columns: 1fr;
+        }
+
+        .fig-grid.three {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        .fig-card {
+            background: var(--hero-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .fig-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .fig-card figcaption {
+            padding: 12px 16px;
+            font-size: 0.82rem;
+            color: var(--text-grey);
+            font-style: italic;
+            text-align: center;
+            background: var(--hero-bg);
+        }
+
+        /* Méthodo / encadré */
+        .method-box {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 22px 26px;
+            margin: 0 0 32px;
+            border-left: 3px solid var(--accent-green);
+        }
+
+        .method-box h4 {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin: 0 0 12px;
+        }
+
+        .method-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .method-box li {
+            color: var(--text-grey);
+            font-size: 0.92rem;
+            line-height: 1.7;
+            margin-bottom: 6px;
+        }
+
+        /* Tableau */
+        .data-table-wrapper {
+            overflow-x: auto;
+            margin: 0 0 32px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 11px 16px;
+            text-align: right;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            color: var(--text-grey);
+        }
+
+        .data-table th {
+            background: rgba(62,201,167,0.12);
+            color: var(--text-light);
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 0.82rem;
+        }
+
+        .data-table th:first-child,
+        .data-table td:first-child {
+            text-align: left;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .sub-divider {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            margin: 56px 0 40px;
+        }
+
+        @media (max-width: 768px) {
+            .ac-list      { grid-template-columns: 1fr; }
+            .fig-grid,
+            .fig-grid.three { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo"><a href="../index.html">Thibaud Valette</a></div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="traitement.html">Le Traitement</a></li>
+                    <li><a href="analyse.html">L'Analyse</a></li>
+                    <li><a href="modelisation.html">La Modélisation</a></li>
+                    <li><a href="valorisation.html" class="active">La Valorisation</a></li>
+                    <li class="nav-dropdown">
+                        <button class="nav-dropdown-trigger">Plus <span class="arrow">▼</span></button>
+                        <div class="dropdown-menu">
+                            <a href="stage.html">Mon Stage</a>
+                            <a href="projection.html">Projection BUT 3</a>
+                        </div>
+                    </li>
+                    <li><a href="#contact" class="btn-contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section hero-inner">
+        <div class="container">
+            <h1>Reporting d'une analyse multivariée<br>Recrutement à Tottenham</h1>
+            <p class="description">SAE · Compétence Valorisation · Travail en équipe de 4 · ACP &amp; clustering sous R</p>
+        </div>
+    </section>
+
+    <section class="sae-section">
+        <div class="container">
+
+            <!-- Apprentissages critiques -->
+            <h2>Apprentissages critiques mobilisés</h2>
+            <ul class="ac-list">
+                <li>
+                    <span class="ac-badge">AC23.01</span>
+                    Saisir l'intérêt de mobiliser de manière proactive des ressources métiers liées à l'environnement
+                </li>
+                <li>
+                    <span class="ac-badge">AC23.02</span>
+                    Savoir défendre ses choix d'analyses
+                </li>
+                <li>
+                    <span class="ac-badge">AC23.03</span>
+                    Saisir la nécessité de choisir des indicateurs pertinents pour communiquer sur les résultats
+                </li>
+                <li>
+                    <span class="ac-badge">AC23.04</span>
+                    Prendre conscience de la rigueur requise dans ses productions et dans la communication à leur propos
+                </li>
+            </ul>
+
+            <!-- Contexte -->
+            <h2>Contexte de la SAE</h2>
+            <p>
+                Cette SAE consiste à concevoir un outil de <span class="highlight">restitution automatisée</span> des résultats
+                d'une analyse exploratoire multivariée, répondant à une problématique métier concrète. Le sujet choisi est une
+                problématique de <span class="highlight">recrutement sportif</span> : identifier les « maillons faibles » de
+                l'effectif de Tottenham Hotspur (Premier League) et leur proposer des remplaçants pertinents au sein du championnat.
+            </p>
+            <p>
+                Les données proviennent des statistiques de joueurs du Fantasy Premier League, filtrées sur les joueurs ayant
+                disputé au moins 400 minutes (381 joueurs au total). Toutes les statistiques sont ramenées
+                <span class="highlight">par 90 minutes</span> pour pouvoir comparer des joueurs au temps de jeu différent. La
+                démarche couple méthodes factorielles (ACP) et classification non supervisée (K-means), illustrant la
+                complémentarité des deux approches.
+            </p>
+
+            <h3>Une décision méthodologique clé : des variables par poste</h3>
+            <p>
+                Comparer un gardien, un défenseur et un attaquant sur les mêmes variables serait une erreur : les métriques
+                pertinentes diffèrent radicalement selon le poste. Quatre <span class="highlight">référentiels de variables</span>
+                ont donc été définis (gardiens, défenseurs, milieux, attaquants), et toutes les comparaisons sont conduites
+                à l'intérieur de chaque référentiel. C'est le premier choix d'analyse à défendre (AC23.02).
+            </p>
+
+            <!-- ===================== ACP ===================== -->
+            <hr class="sub-divider">
+            <h2>Analyse en composantes principales (ACP)</h2>
+            <p>
+                Une ACP globale positionne d'abord tous les joueurs de champ des Spurs sur un même plan. L'objectif est visuel :
+                vérifier que les postes forment des groupes distincts, ce qui justifie de conduire ensuite une ACP séparée par ligne.
+            </p>
+
+            <div class="fig-grid single">
+                <figure class="fig-card">
+                    <img src="../images/acp-globale-postes.png" alt="ACP globale des joueurs Spurs par poste">
+                    <figcaption>Répartition des joueurs Spurs par poste sur le plan factoriel - défenseurs, milieux et attaquants occupent des zones distinctes</figcaption>
+                </figure>
+            </div>
+
+            <p>
+                Les trois postes occupent des zones statistiques bien séparées : les défenseurs à gauche dans l'espace défensif,
+                les attaquants en haut à droite dans l'espace offensif, les milieux au centre avec un fort étalement traduisant
+                la diversité de leurs profils. Cette séparation valide le choix de <span class="highlight">trois ACP distinctes</span>,
+                chacune avec ses variables propres.
+            </p>
+
+            <div class="r-block">
+                <pre><span class="r-cmt"># ACP par poste avec FactoMineR</span>
+<span class="r-var">pca_def</span> <span class="r-kw">&lt;-</span> <span class="r-fn">PCA</span>(df_spurs_def, scale.unit <span class="r-kw">=</span> <span class="r-num">TRUE</span>, graph <span class="r-kw">=</span> <span class="r-num">FALSE</span>)
+<span class="r-fn">get_eigenvalue</span>(pca_def)
+<span class="r-out">##       eigenvalue variance.percent cumulative.variance.percent</span>
+<span class="r-out">## Dim.1       5.89            45.34                       45.34</span>
+<span class="r-out">## Dim.2       2.67            20.56                       65.90</span></pre>
+            </div>
+
+            <p>
+                Sur l'ACP des défenseurs, les deux premières dimensions captent environ 66 % de la variance. La lecture des axes
+                est interprétée en langage métier : la Dimension 1 oppose le défenseur central pur (dégagements, contribution
+                défensive) au latéral offensif moderne (créativité, passes décisives, récupérations hautes) ; la Dimension 2
+                sépare la menace offensive directe du travail collectif défensif.
+            </p>
+
+            <div class="fig-grid">
+                <figure class="fig-card">
+                    <img src="../images/acp-var-defenseurs.png" alt="Cercle des corrélations des variables défenseurs">
+                    <figcaption>Cercle des corrélations - variables défensives et offensives des défenseurs</figcaption>
+                </figure>
+                <figure class="fig-card">
+                    <img src="../images/acp-profils-defenseurs.png" alt="Profils des défenseurs Spurs dans le plan ACP">
+                    <figcaption>Profils des défenseurs Spurs - latéraux offensifs (Porro, Udogie) à droite, centraux conservateurs (Danso, Dragusin) à gauche</figcaption>
+                </figure>
+            </div>
+
+            <p>
+                La même démarche est appliquée aux milieux et aux attaquants, chacun avec son référentiel de variables et
+                ses propres axes interprétés (sentinelle défensive ↔ milieu offensif, attaquant mobile ↔ finisseur pur, etc.).
+            </p>
+
+            <div class="fig-grid">
+                <figure class="fig-card">
+                    <img src="../images/acp-var-milieux.png" alt="Cercle des corrélations des variables milieux">
+                    <figcaption>Cercle des corrélations - variables des milieux</figcaption>
+                </figure>
+                <figure class="fig-card">
+                    <img src="../images/acp-var-attaquants.png" alt="Cercle des corrélations des variables attaquants">
+                    <figcaption>Cercle des corrélations - variables des attaquants</figcaption>
+                </figure>
+            </div>
+
+            <!-- ===================== MAILLONS FAIBLES ===================== -->
+            <hr class="sub-divider">
+            <h2>Identification des maillons faibles</h2>
+            <p>
+                Le cœur du reporting consiste à comparer chaque joueur des Spurs à la <span class="highlight">moyenne des joueurs
+                de son poste en Premier League</span>, en utilisant exactement les variables de son poste. La comparaison s'appuie
+                sur la distance euclidienne dans l'espace ACP à deux dimensions.
+            </p>
+
+            <div class="method-box">
+                <h4>Indicateur de fiabilité : le cos²</h4>
+                <p style="margin:0;">
+                    Pour chaque joueur, on récupère le cos² sur les deux axes, qui mesure la part de son profil capturée par le
+                    plan factoriel. C'est un indicateur de fiabilité du diagnostic, choisi pour communiquer honnêtement sur la
+                    qualité de chaque résultat (AC23.03) :
+                </p>
+                <ul style="margin-top:12px;">
+                    <li><strong>cos² ≥ 0,70</strong> : diagnostic fiable, confiance maximale</li>
+                    <li><strong>cos² entre 0,45 et 0,70</strong> : diagnostic modéré, à interpréter avec nuance</li>
+                    <li><strong>cos² &lt; 0,45</strong> : diagnostic partiel, profil mal capturé par les deux axes</li>
+                </ul>
+            </div>
+
+            <p>
+                Pour chaque poste, les joueurs Spurs situés sous la moyenne PL sur la Dimension 1 sont identifiés comme maillons
+                faibles, classés par distance à la moyenne. La couleur des barres encode la fiabilité (cos²) du diagnostic.
+            </p>
+
+            <div class="fig-grid three">
+                <figure class="fig-card">
+                    <img src="../images/deficits-defenseurs.png" alt="Déficits des défenseurs Spurs vs moyenne PL">
+                    <figcaption>Défenseurs</figcaption>
+                </figure>
+                <figure class="fig-card">
+                    <img src="../images/deficits-milieux.png" alt="Déficits des milieux Spurs vs moyenne PL">
+                    <figcaption>Milieux</figcaption>
+                </figure>
+                <figure class="fig-card">
+                    <img src="../images/deficits-attaquants.png" alt="Déficits des attaquants Spurs vs moyenne PL">
+                    <figcaption>Attaquants</figcaption>
+                </figure>
+            </div>
+
+            <p>
+                Cette restitution graphique permet de repérer d'un coup d'œil les postes les plus déficitaires et de hiérarchiser
+                les priorités de recrutement, tout en signalant visuellement les diagnostics les moins fiables.
+            </p>
+
+            <!-- ===================== REMPLAÇANTS ===================== -->
+            <hr class="sub-divider">
+            <h2>Recherche de remplaçants</h2>
+            <p>
+                Une fois les maillons faibles identifiés, la recherche de remplaçants s'appuie sur la <span class="highlight">distance
+                euclidienne calculée sur les données brutes standardisées</span>, et non sur les scores ACP. Le choix est
+                volontaire : l'ACP réduite à deux axes ne capture qu'une partie de l'information, tandis que la distance sur
+                l'ensemble des variables originales compare les joueurs sur 100 % de leur profil statistique.
+            </p>
+
+            <div class="r-block">
+                <pre><span class="r-cmt"># Distance sur toutes les variables du poste, standardisées</span>
+<span class="r-var">df_result</span> <span class="r-kw">&lt;-</span> df_scaled <span class="r-kw">%&gt;%</span>
+  <span class="r-fn">filter</span>(player_name <span class="r-kw">!=</span> joueur_cible, club_name <span class="r-kw">!=</span> <span class="r-str">"Spurs"</span>) <span class="r-kw">%&gt;%</span>
+  <span class="r-fn">rowwise</span>() <span class="r-kw">%&gt;%</span>
+  <span class="r-fn">mutate</span>(distance <span class="r-kw">=</span> <span class="r-fn">sqrt</span>(<span class="r-fn">sum</span>((<span class="r-fn">c_across</span>(<span class="r-fn">all_of</span>(vars)) <span class="r-kw">-</span> cible_scaled)<span class="r-kw">^</span><span class="r-num">2</span>)))</pre>
+            </div>
+
+            <p>
+                La recherche est conduite poste par poste, avec les variables du poste, et ne retient que les joueurs ayant un
+                meilleur score que la cible (option <code>meilleur_que = TRUE</code>). En complément, une seconde approche combine
+                clustering et distance : chercher dans le <span class="highlight">même profil-type</span> (cluster K-means) que le
+                joueur cible, mais parmi des joueurs de meilleur niveau.
+            </p>
+
+            <p>
+                Exemple de sortie pour Yves Bissouma (milieu défensif identifié comme maillon faible), avec ses six remplaçants
+                les plus proches en Premier League :
+            </p>
+
+            <div class="data-table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Remplaçant</th><th>Club</th><th>Score Dim 1</th><th>cos² total</th><th>Distance</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Ethan Ampadu</td><td>Leeds</td><td>-3,42</td><td>0,93</td><td>1,81</td></tr>
+                        <tr><td>Nico González</td><td>Man City</td><td>-3,41</td><td>0,90</td><td>1,91</td></tr>
+                        <tr><td>Tyler Adams</td><td>Bournemouth</td><td>-3,43</td><td>0,82</td><td>1,94</td></tr>
+                        <tr><td>Soungoutou Magassa</td><td>West Ham</td><td>-3,71</td><td>0,86</td><td>2,10</td></tr>
+                        <tr><td>João Gomes</td><td>Wolves</td><td>-3,62</td><td>0,87</td><td>2,34</td></tr>
+                        <tr><td>Moisés Caicedo</td><td>Chelsea</td><td>-3,23</td><td>0,89</td><td>2,49</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                Enfin, un graphique de synthèse place le maillon faible (en rouge) et ses remplaçants potentiels (en vert) dans
+                l'espace ACP de toute la Premier League, pour visualiser intuitivement les proximités. C'est la mise en récit
+                finale qui permet la prise de décision (AC23.04).
+            </p>
+
+            <div class="fig-grid single">
+                <figure class="fig-card">
+                    <img src="../images/remplacants-bissouma.png" alt="Recherche de remplaçants pour Bissouma dans l'espace ACP PL">
+                    <figcaption>Yves Bissouma (rouge) et ses remplaçants potentiels (vert) dans l'espace ACP des milieux de Premier League</figcaption>
+                </figure>
+            </div>
+
+            <!-- ===================== CONCLUSION ===================== -->
+            <h2>Conclusion</h2>
+            <p>
+                Cette SAE met en œuvre une chaîne de reporting complète, de la donnée brute à la recommandation métier. Elle
+                illustre la <span class="highlight">complémentarité des méthodes factorielles et de la classification</span> :
+                l'ACP positionne et interprète les profils, le clustering identifie des familles de joueurs, et la distance sur
+                données brutes affine la recherche de remplaçants. Le choix de variables par poste, l'indicateur de fiabilité cos²
+                et la mise en récit visuelle répondent directement aux exigences de rigueur et de communication de la compétence
+                Valorisation. L'ensemble est conçu pour être réexécutable sur de nouvelles données, conformément au caractère
+                récurrent et automatisé attendu d'un outil de reporting.
+            </p>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-banner"><h2>Contact</h2></div>
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-item"><a href="https://www.linkedin.com/in/thibaud-valette-7a4451330/" target="_blank" class="linkedin-link"><strong>LinkedIn</strong><span>Voir mon profil</span></a></div>
+                <div class="contact-item"><strong>Mail</strong><span>vlt.thibaud@gmail.com</span></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container"><p>&copy; 2026 Thibaud Valette. Tous droits réservés.</p></div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.nav-dropdown').classList.toggle('open');
+            });
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-dropdown')) {
+                document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+            }
+        });
+    </script>
+</body>
+</html>

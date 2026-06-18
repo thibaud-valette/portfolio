@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Modélisation | Thibaud Valette</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .r-preview {
+            background: #0D1117;
+            padding: 24px 20px;
+            height: 100%;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .r-preview pre {
+            margin: 0;
+            font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
+            font-size: 0.82rem;
+            line-height: 1.7;
+            color: #e6edf3;
+            white-space: pre-wrap;
+        }
+
+        .r-kw   { color: #ff7b72; font-weight: 700; }
+        .r-fn   { color: #d2a8ff; }
+        .r-str  { color: #a5d6ff; }
+        .r-num  { color: #79c0ff; }
+        .r-cmt  { color: #6e7681; font-style: italic; }
+        .r-var  { color: #ffa657; }
+        .r-tbl  { color: #3ec9a7; }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo"><a href="../index.html">Thibaud Valette</a></div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="traitement.html">Le Traitement</a></li>
+                    <li><a href="analyse.html">L'Analyse</a></li>
+                    <li><a href="modelisation.html" class="active">La Modélisation</a></li>
+                    <li><a href="valorisation.html">La Valorisation</a></li>
+                    <li class="nav-dropdown">
+                        <button class="nav-dropdown-trigger">Plus <span class="arrow">▼</span></button>
+                        <div class="dropdown-menu">
+                            <a href="stage.html">Mon Stage</a>
+                            <a href="projection.html">Projection BUT 3</a>
+                        </div>
+                    </li>
+                    <li><a href="#contact" class="btn-contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section hero-inner">
+        <div class="container">
+            <h1>La Modélisation</h1>
+            <p class="description">Modéliser les données dans un cadre statistique</p>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="container">
+            <div class="about-card full-width">
+                <h2>Présentation de la compétence</h2>
+                <p style="text-align:justify;">La modélisation est au cœur de la prédiction et de la compréhension des phénomènes. Je sais choisir et déployer le <span class="highlight">modèle statistique adapté</span> à chaque situation, en m'adaptant aux spécificités de domaines variés comme la santé, le marketing ou l'assurance.</p>
+                <p style="text-align:justify;">Je veille à la <span class="highlight">qualité et la performance</span> des modèles, en traitant la complexité des données massives ou mal structurées. Mon expertise transforme des jeux de données en outils de compréhension robustes.</p>
+            </div>
+
+            <div class="section-divider">
+                <hr>
+                <h3>Mes réalisations en modélisation</h3>
+                <p>Découvrez ci-dessous mes projets impliquant des modèles statistiques et prédictifs.</p>
+            </div>
+
+            <div class="projects-list">
+                <a href="sae-modelisation.html" class="project-card">
+                    <div class="project-card-left" style="padding:0; overflow:hidden;">
+                        <img src="../images/matrice-correlations.png" alt="Matrice de corrélation des variables clés" style="width:100%; height:100%; object-fit:cover; display:block;">
+                    </div>
+                    <div class="project-card-right">
+                        <span class="project-tag">SAE · Régression multivariée · Équipe de 4</span>
+                        <h3>Valeur marchande des footballeurs par régression linéaire</h3>
+                        <p>2 204 joueurs des 5 grands championnats · ANOVA, corrélations &amp; transformations · Analyse des résidus sous R</p>
+                        <span class="project-cta">Voir le projet →</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-banner"><h2>Contact</h2></div>
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-item"><a href="https://www.linkedin.com/in/thibaud-valette-7a4451330/" target="_blank" class="linkedin-link"><strong>LinkedIn</strong><span>Voir mon profil</span></a></div>
+                <div class="contact-item"><strong>Mail</strong><span>vlt.thibaud@gmail.com</span></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container"><p>&copy; 2026 Thibaud Valette. Tous droits réservés.</p></div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.nav-dropdown-trigger').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.nav-dropdown').classList.toggle('open');
+            });
+        });
+        // Close on outside click
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-dropdown')) {
+                document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+            }
+        });
+    </script>
+</body>
+</html>
